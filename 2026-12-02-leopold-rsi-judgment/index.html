@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 极速进化下：什么会归零，我们靠什么升值</title>
+<style>
+  :root {
+    --bg-deep: #060911;
+    --card-bg: rgba(11, 16, 28, 0.88);
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --text-dim: #64748b;
+    --red: #ff6b5b;
+    --red-glow: rgba(255, 107, 91, 0.22);
+    --green: #6ee7b7;
+    --green-glow: rgba(110, 231, 183, 0.22);
+    --gold: #f5c542;
+    --gold-glow: rgba(245, 197, 66, 0.24);
+    --blue: #60a5fa;
+    --blue-glow: rgba(96, 165, 250, 0.22);
+    --border-subtle: rgba(148, 163, 184, 0.22);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Deep atmospheric backdrop */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 108%, rgba(45, 70, 118, 0.42), transparent 72%),
+      radial-gradient(ellipse 55% 45% at 15% 15%, rgba(28, 52, 102, 0.25), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 85% 18%, rgba(18, 76, 88, 0.20), transparent 65%),
+      linear-gradient(180deg, #060911 0%, #0b1222 55%, #131d33 100%);
+  }
+
+  .backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 11% 16%, rgba(245, 197, 66, 0.7), transparent),
+      radial-gradient(2px 2px at 26% 9%, rgba(245, 197, 66, 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 49% 7%, rgba(255, 255, 255, 0.55), transparent),
+      radial-gradient(2px 2px at 78% 12%, rgba(245, 197, 66, 0.65), transparent),
+      radial-gradient(1.5px 1.5px at 91% 24%, rgba(255, 255, 255, 0.45), transparent),
+      radial-gradient(1.5px 1.5px at 9% 76%, rgba(245, 197, 66, 0.45), transparent),
+      radial-gradient(2px 2px at 93% 80%, rgba(245, 197, 66, 0.55), transparent);
+    pointer-events: none;
+  }
+
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.065;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.4) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, black 30%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .deck {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 36px 72px 74px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .slide-inner {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+
+  /* Chapter pill at top-left */
+  .chapter-tag {
+    position: absolute;
+    top: 26px;
+    left: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(245, 197, 66, 0.35);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  .eyebrow {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    text-align: center;
+    line-height: 1.18;
+  }
+
+  .hero-sub {
+    font-size: clamp(19px, 1.9vw, 26px);
+    font-weight: 500;
+    color: var(--text-sub);
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  .slide-title {
+    font-size: clamp(30px, 3.2vw, 46px);
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .c-red { color: var(--red); }
+  .c-green { color: var(--green); }
+  .c-gold { color: var(--gold); }
+  .c-blue { color: var(--blue); }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 28px 34px;
+    border: 1.8px solid var(--border-subtle);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card-red { border-color: var(--red); box-shadow: 0 0 36px -8px var(--red-glow); }
+  .card-green { border-color: var(--green); box-shadow: 0 0 36px -8px var(--green-glow); }
+  .card-gold { border-color: var(--gold); box-shadow: 0 0 36px -8px var(--gold-glow); }
+  .card-blue { border-color: var(--blue); box-shadow: 0 0 36px -8px var(--blue-glow); }
+
+  .two-col {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .three-col {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .card-header {
+    font-size: clamp(22px, 2.1vw, 30px);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 22px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Reference-video style 3-row hook table + portrait */
+  .claims-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .portrait-card {
+    background: var(--card-bg);
+    border: 1.6px solid rgba(245, 197, 66, 0.55);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 0 32px -10px var(--gold-glow);
+  }
+
+  .portrait-frame {
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: #111827;
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    filter: contrast(1.04) saturate(0.95);
+  }
+
+  .portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 62%, rgba(6, 9, 17, 0.72) 100%);
+    pointer-events: none;
+  }
+
+  .portrait-meta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .portrait-name {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+
+  .portrait-role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1.4;
+  }
+
+  .hook-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .hook-row {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    background: rgba(11, 16, 28, 0.9);
+    border: 1.6px solid rgba(245, 197, 66, 0.5);
+    border-radius: 14px;
+    padding: 20px 30px;
+    box-shadow: 0 0 28px -10px var(--gold-glow);
+  }
+
+  .hook-left {
+    font-size: clamp(22px, 2.1vw, 30px);
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .hook-right {
+    font-size: clamp(22px, 2.1vw, 30px);
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+
+  /* Horizontal bar comparison */
+  .bar-panel {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1.6px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 30px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .bar-panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-sub);
+    letter-spacing: 0.08em;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 140px;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .bar-label {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-align: right;
+  }
+
+  .bar-track {
+    height: 30px;
+    background: rgba(148, 163, 184, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 8px;
+  }
+
+  .bar-fill-gold { background: linear-gradient(90deg, #d97706, var(--gold)); }
+  .bar-fill-green { background: linear-gradient(90deg, #059669, var(--green)); }
+  .bar-fill-dim { background: rgba(245, 197, 66, 0.65); }
+
+  .bar-val {
+    font-size: 24px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Timeline chips */
+  .timeline-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .tl-card {
+    background: rgba(11, 16, 28, 0.85);
+    border: 1.5px solid rgba(110, 231, 183, 0.45);
+    border-radius: 14px;
+    padding: 20px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tl-year {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: 0.1em;
+  }
+
+  .tl-main {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .tl-sub {
+    font-size: 15px;
+    color: var(--text-sub);
+  }
+
+  /* Giant metric callout */
+  .giant-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 36px 48px;
+    text-align: center;
+  }
+
+  .giant-num {
+    font-size: clamp(72px, 9vw, 128px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .giant-label {
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .giant-sub {
+    font-size: clamp(16px, 1.4vw, 21px);
+    color: var(--text-sub);
+  }
+
+  /* Big centered list */
+  .big-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .big-list li {
+    font-size: clamp(26px, 2.6vw, 38px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .med-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .med-list li {
+    font-size: clamp(22px, 2.1vw, 30px);
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .med-list .sub-note {
+    display: block;
+    font-size: clamp(14px, 1.2vw, 17px);
+    font-weight: 500;
+    color: var(--text-sub);
+    margin-top: 5px;
+  }
+
+  /* HPMA Hierarchy Diagram */
+  .hpma-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hpma-tier {
+    border-radius: 12px;
+    padding: 18px 24px;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  .hpma-t1 {
+    width: 68%;
+    background: rgba(245, 197, 66, 0.14);
+    border: 1.6px solid var(--gold);
+    color: var(--gold);
+    font-size: 22px;
+  }
+
+  .hpma-t2 {
+    width: 84%;
+    background: rgba(96, 165, 250, 0.14);
+    border: 1.6px solid var(--blue);
+    color: var(--blue);
+    font-size: 21px;
+  }
+
+  .hpma-t3 {
+    width: 100%;
+    background: rgba(110, 231, 183, 0.12);
+    border: 1.6px solid var(--green);
+    color: var(--green);
+    font-size: 21px;
+  }
+
+  .hpma-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  /* 3-pillar Agent Platform Cards */
+  .pillar-card {
+    padding: 34px 28px;
+    text-align: center;
+    gap: 16px;
+    justify-content: flex-start;
+  }
+
+  .pillar-tag {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--green);
+    text-transform: uppercase;
+  }
+
+  .pillar-title {
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .pillar-line {
+    width: 40px;
+    height: 2px;
+    background: rgba(110, 231, 183, 0.45);
+    margin: 2px auto;
+  }
+
+  .pillar-main {
+    font-size: clamp(17px, 1.45vw, 20px);
+    font-weight: 700;
+    color: #e2e8f0;
+    line-height: 1.45;
+  }
+
+  .pillar-sub {
+    font-size: clamp(14px, 1.2vw, 16px);
+    color: var(--text-sub);
+    line-height: 1.55;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(110, 231, 183, 0.25);
+  }
+
+  /* Bottom Gold Pill Banner */
+  .pill-banner {
+    background: rgba(11, 16, 28, 0.94);
+    border: 1.8px solid var(--gold);
+    border-radius: 16px;
+    padding: 14px 40px;
+    font-size: clamp(19px, 1.8vw, 26px);
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-align: center;
+    box-shadow: 0 0 28px -6px var(--gold-glow);
+  }
+
+  /* Footer Navigation */
+  .nav-bar {
+    position: fixed;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 36px;
+    pointer-events: none;
+  }
+
+  .nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .nav-btn {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: var(--text-sub);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-btn:hover { color: #ffffff; border-color: rgba(245, 197, 66, 0.55); }
+  .nav-btn.active { color: var(--gold); border-color: var(--gold); }
+
+  .page-indicator {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-sub);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+  }
+
+  .progress-track {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(148, 163, 184, 0.14);
+    z-index: 25;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--green), var(--gold));
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer (toggle with N) */
+  .notes-drawer {
+    position: fixed;
+    bottom: 64px;
+    right: 36px;
+    width: min(520px, calc(100vw - 72px));
+    background: rgba(8, 12, 22, 0.96);
+    border: 1px solid rgba(245, 197, 66, 0.45);
+    border-radius: 14px;
+    padding: 18px 22px;
+    z-index: 30;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    display: none;
+  }
+
+  .notes-drawer.open { display: block; }
+
+  .notes-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .notes-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #e2e8f0;
+  }
+
+  @media (max-width: 960px) {
+    .slide { padding: 36px 24px 72px; }
+    .two-col, .three-col, .timeline-row, .claims-layout { grid-template-columns: 1fr; }
+    .hook-row { grid-template-columns: 1fr; gap: 6px; }
+    .bar-row { grid-template-columns: 110px 1fr 90px; }
+  }
+</style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="grid-overlay"></div>
+
+  <main class="deck" id="deck">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide active" data-note="今天不讲空泛的AI趋势，借硅谷最火的一封167页投资人信，和大家聊上下两个半场：上半场看世界正在按什么速度剧变、为什么软件在归零而物理瓶颈在涨价；下半场彻底切回我们自己——金蝶发票云最值钱的底盘是什么、我们部门的 Agent 平台在造什么，以及在这里干活你怎么持续升值。">
+      <div class="slide-inner" style="gap: 32px;">
+        <div class="eyebrow">写给未来一起打仗的团队</div>
+        <h1 class="hero-title">AI 极速进化下<br><span class="c-red">什么会归零</span>，<span class="c-green">我们靠什么升值</span></h1>
+        <p class="hero-sub">Leopold 167 页信启示 · 我司护城河 · Agent 平台与个人筹码</p>
+        <div class="pill-banner" style="margin-top: 8px;">押注：AI 绕不过去的瓶颈</div>
+      </div>
+    </section>
+
+    <!-- Slide 2: The Shocking Claims + Portrait -->
+    <section class="slide" data-note="2026年11月底，这位25岁的前OpenAI研究员利奥波德发了一封167页长信，抛了三个让整个华尔街冒冷汗的断言：英伟达以现在的形态撑不过几年；微软、苹果的护城河都会消失；未来五年，标普500里400多家公司的价值会趋近于零。听起来像疯话，但为什么全硅谷都在一字一句读？看下一页。">
+      <div class="chapter-tag">01 · 一封刷屏硅谷的 167 页长信</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">他刚写下三个让华尔街冒冷汗的断言</h2>
+        <div class="claims-layout">
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img src="assets/leopold-aschenbrenner.jpg" alt="Leopold Aschenbrenner">
+            </div>
+            <div class="portrait-meta">
+              <div class="portrait-name">Leopold Aschenbrenner</div>
+              <div class="portrait-role">25 岁 · 前 OpenAI 研究员<br>Situational Awareness 创始人</div>
+            </div>
+          </div>
+          <div class="hook-stack">
+            <div class="hook-row">
+              <div class="hook-left">英伟达</div>
+              <div class="hook-right">以现在的样子撑不过几年</div>
+            </div>
+            <div class="hook-row">
+              <div class="hook-left">微软 · 苹果</div>
+              <div class="hook-right">护城河都会消失</div>
+            </div>
+            <div class="hook-row">
+              <div class="hook-left">标普 500</div>
+              <div class="hook-right"><span class="c-red">400+ 家公司</span> 最终价值趋近于零</div>
+            </div>
+          </div>
+        </div>
+        <div class="pill-banner">听起来像疯话 —— 但为什么全硅谷都在认真读？</div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Why Believe Him -->
+    <section class="slide" data-note="因为这个人过去三年每一波都押在了市场前面，而且是用真金白银赚出来的。2023年他押英伟达缺GPU；2024年写165页《态势感知》精准预言推理算力和电力取代芯片成最大瓶颈；2025年重仓存储，SK海力士涨了16倍。他的基金2024年11月成立只有1亿多美元，一年半赚到近400亿（中间虽然因高杠杆回撤过，但成立至今累计净回报依然高达 +477%）。方向判断几乎没输过。">
+      <div class="chapter-tag">02 · 为什么他的判断值得信</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">连续三年押中每一波主线，真金白银跑出来的战绩</h2>
+        <div class="bar-panel">
+          <div class="bar-panel-title">Situational Awareness LP 基金规模（美元） · 成立至今累计净回报 +477.6%</div>
+          <div class="bar-row">
+            <div class="bar-label">2024.11 成立</div>
+            <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 2.5%;"></div></div>
+            <div class="bar-val c-gold">1 亿+</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">2026.06 底</div>
+            <div class="bar-track"><div class="bar-fill bar-fill-gold" style="width: 96%;"></div></div>
+            <div class="bar-val c-gold">近 400 亿</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="tl-card">
+            <div class="tl-year">2023 · 第一波</div>
+            <div class="tl-main">押英伟达</div>
+            <div class="tl-sub">提前看清 GPU 极度短缺</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-year">2024 · 第二波</div>
+            <div class="tl-main">押电力与算力瓶颈</div>
+            <div class="tl-sub">《态势感知》预言并网排队 5–7 年</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-year">2025 · 第三波</div>
+            <div class="tl-main">押存储（HBM）</div>
+            <div class="tl-sub">SK 海力士 18 万 → 290 万（×16）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Core Engine — RSI -->
+    <section class="slide" data-note="这封167页信所有推演的唯一地基，就是 RSI——AI 开始自己研发 AI。这不是科幻，看 Anthropic 上市披露的内部真实数据：2026年2月，研究员每工作1小时，AI 智能体只帮着干0.2小时；短短半年后到8月底，变成了19小时，暴涨近100倍！人在睡觉，几百个AI在写代码跑实验。结果就是：现在AI研发速度已经是过去的1.5到2倍，明年2027年，一年就会压缩过去三年的进步。">
+      <div class="chapter-tag">03 · 整封信的地基</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">AI 开始替人类研发 AI（RSI 已发生）</h2>
+        <div class="bar-panel">
+          <div class="bar-panel-title">Anthropic 内部数据 · 研究员每工作 1 小时，AI 智能体工作时长</div>
+          <div class="bar-row">
+            <div class="bar-label">2026 年 2 月</div>
+            <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 1.8%;"></div></div>
+            <div class="bar-val c-gold">0.2 小时</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">2026 年 8 月底</div>
+            <div class="bar-track"><div class="bar-fill bar-fill-green" style="width: 96%;"></div></div>
+            <div class="bar-val c-green">19 小时</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card card-blue" style="text-align:center; padding: 24px;">
+            <div class="c-blue" style="font-size: 52px; font-weight: 900;">1.5–2×</div>
+            <div style="font-size: 20px; font-weight: 700; margin-top: 6px;">当前 AI 研发速度 vs 过去</div>
+          </div>
+          <div class="card card-gold" style="text-align:center; padding: 24px;">
+            <div class="c-gold" style="font-size: 52px; font-weight: 900;">一年 = 三年</div>
+            <div style="font-size: 20px; font-weight: 700; margin-top: 6px;">2027 预计压缩 2–6 年历史进度</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Why Bearish on Software — '3 Days' -->
+    <section class="slide" data-note="基于这个加速，他推导出两件直接决定行业生死的事。第一件：为什么看空软件和代码？看信里举的真实案例——英伟达最引以为傲的软件护城河是 CUDA，以前把大模型从英伟达迁移到 AMD 芯片需要顶尖团队干好几个月。现在 Anthropic 用自己的 AI，只花了 3 天，底层代码几乎全由 AI 自己改写，直接让 Claude 跑上了 AMD 芯片。连 CUDA 都能几天拆掉，普通企业软件的 CRUD 和界面代码，还算护城河吗？">
+      <div class="chapter-tag">04 · 为什么看空软件与代码</div>
+      <div class="slide-inner">
+        <div class="card card-gold giant-box" style="width: 100%; max-width: 960px;">
+          <div class="eyebrow" style="color: var(--text-sub);">ANTHROPIC 上市路演案例</div>
+          <div class="giant-num c-gold">3 天</div>
+          <div class="giant-label">AI 自主改写底层代码，让 Claude 跑上 AMD 芯片</div>
+          <div class="giant-sub">过去需要顶尖工程团队数月攻坚 · CUDA 软件护城河被直接击穿</div>
+        </div>
+        <div class="pill-banner">连 CUDA 都能 3 天改写 —— 普通业务代码正在归零</div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Why Bullish on Memory / Compute / Power — HPMA -->
+    <section class="slide" data-note="第二件：为什么他反手极度看多存储、算力和电力？因为他预言未来的工作范式叫 HPMA——1个人只负责定方向、设门禁、拍板，中间是一个24小时在线的 AI 幕僚长，底下并发调度成百上千个执行 Agent。当每个岗位背后都站着几百个全天候干活的 Agent，长上下文和并发推理会直接把 HBM 存储、现货算力和电力撑爆。这就是存储和算力能持续拿高估值的底层逻辑。">
+      <div class="chapter-tag">05 · 为什么看多存储与算力</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">HPMA 范式：1 个人背后站着几百个 Agent</h2>
+        <div class="two-col">
+          <div class="card card-blue" style="padding: 28px 30px;">
+            <div class="card-header c-blue" style="margin-bottom: 18px;">Leopold 预言：未来协作结构</div>
+            <div class="hpma-stack">
+              <div class="hpma-tier hpma-t1">人：定方向 · 设门禁 · 拍板</div>
+              <div class="hpma-arrow">↓</div>
+              <div class="hpma-tier hpma-t2">AI 幕僚长 · 全天候编排</div>
+              <div class="hpma-arrow">↓</div>
+              <div class="hpma-tier hpma-t3">并发调度成百上千执行 Agent</div>
+            </div>
+          </div>
+          <div class="card card-green" style="padding: 28px 32px;">
+            <div class="card-header c-green" style="margin-bottom: 20px;">百倍并发 → 撑爆物理瓶颈</div>
+            <ul class="med-list">
+              <li>HBM 存储产能<span class="sub-note">多 Agent 长上下文与并发吞吐暴涨</span></li>
+              <li>现货算力租金<span class="sub-note">24 小时推理消耗远超人类工时</span></li>
+              <li>电力与并网资源<span class="sub-note">物理扩产慢，供需缺口持续放大</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pill-banner">不是模型变贵，是每个岗位背后的 Agent 数量暴涨 100 倍</div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Bear vs Bull (First-Half Climax) -->
+    <section class="slide" data-note="把前面两页合在一起，就是利奥波德画出的全球财富大迁移生死线：凡是能被智能复制的——芯片设计、软件代码、品牌、专利——全部看空；凡是受物理规律卡脖子、被几百个 Agent 并发推理撑爆的——存储产能、电力、算力租金、干活的机器人——全部看多。核心就一句：押注 AI 绕不过去的瓶颈。上半场讲完，下面彻底切回我们自己。">
+      <div class="chapter-tag">06 · 未来预测 · 生死分界线</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">全球财富大迁移：谁被复制，谁卡脖子</h2>
+        <div class="two-col">
+          <div class="card card-red">
+            <div class="card-header c-red">能被智能复制 → 看空</div>
+            <ul class="big-list">
+              <li>芯片设计</li>
+              <li>软件代码</li>
+              <li>品牌</li>
+              <li>专利</li>
+            </ul>
+          </div>
+          <div class="card card-green">
+            <div class="card-header c-green">受物理约束 → 看多</div>
+            <ul class="big-list">
+              <li>存储产能</li>
+              <li>电力</li>
+              <li>算力租金</li>
+              <li>干活的机器人</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pill-banner">押注：AI 绕不过去的瓶颈</div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Second Half Begins — Our Company's Moat -->
+    <section class="slide" data-note="现在彻底切回金蝶发票云。把这把尺子套到我们自己身上，大家反而应该踏实。如果我们只卖国内标品开票界面、卖私有化定制人天、靠人肉盯运维，那确实在看空象限。但金蝶发票云真正值钱的，恰恰不是代码，而是软件世界里的‘类物理约束’：1）各国政府和税局颁发的官方牌照与通道（Peppol、新加坡IRSP、法/阿/英/澳、国内乐企）；2）大客户花的钱买的是99.95% SLA、零税务罚款、出了事有人背锅；3）全球多区域数据节点与属地运营。记住一句话：税局不认 AI，只认持牌法人；税务稽查不能让大模型出庭。">
+      <div class="chapter-tag">07 · 回到金蝶发票云</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">我们公司最值钱的，不是代码，是“类物理约束”</h2>
+        <div class="two-col">
+          <div class="card card-red">
+            <div class="card-header c-red">正在贬值（主动放弃幻想）</div>
+            <ul class="med-list">
+              <li>国内标品开票 UI<span class="sub-note">金四开放 + 巨头入场</span></li>
+              <li>私有化“人天二开”<span class="sub-note">代码边际成本趋近于零</span></li>
+              <li>人肉排障与手工运维<span class="sub-note">效率被 Agent 碾压</span></li>
+            </ul>
+          </div>
+          <div class="card card-green">
+            <div class="card-header c-green">真正护城河（AI 绕不过去）</div>
+            <ul class="med-list">
+              <li>多国官方牌照与税局通道<span class="sub-note">Peppol · IRSP · 法/阿/英/澳 · 乐企</span></li>
+              <li>合规责任与 99.95% SLA 兜底<span class="sub-note">美的 / 大疆 / 海信为“零事故”买单</span></li>
+              <li>全球数据节点与属地运营<span class="sub-note">2026–2030 全球强制合规刚需</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pill-banner">税局不认 AI，只认持牌法人；税务稽查不能让大模型出庭</div>
+      </div>
+    </section>
+
+    <!-- Slide 9: What Our Department Builds — Agent Platform Only -->
+    <section class="slide" data-note="那怎么守住并放大公司这三块硬底盘？靠传统堆人头根本扛不住全球 40 多个国家的合规，光靠大模型也上不了 99.95% SLA 的生产环境。我们部门建的 Agent 平台，专干把多 Agent 变成零事故生产力的三件硬事：第一，多模型弹性沙箱底座，microVM 硬件隔离、模型解耦，基座模型越卷我们越省钱越强；第二，持牌合规 MCP 网关，权限管控加全链路回放，让所有外部企业财务 Agent 绕不开我们的持牌税局通道；第三，私有专业数据集加评测门禁，从工单、人工改配、税局报错里顺手沉淀大模型再聪明也推不出来的私有事实与裁决口径，当下直接驱动评测门禁与 RAG，未来进可攻退可守。">
+      <div class="chapter-tag">08 · 我们部门做什么</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">把多 Agent 跑进 99.95% SLA 生产环境</h2>
+        <div class="three-col">
+          <div class="card card-green pillar-card">
+            <div class="pillar-tag">01 · 运行底座</div>
+            <div class="pillar-title">多模型弹性沙箱</div>
+            <div class="pillar-line"></div>
+            <div class="pillar-main">microVM 硬件隔离<br>框架与模型解耦</div>
+            <div class="pillar-sub">基座模型越卷<br>我们越省钱、越强</div>
+          </div>
+          <div class="card card-green pillar-card">
+            <div class="pillar-tag">02 · 生态卡位</div>
+            <div class="pillar-title">持牌合规 MCP 网关</div>
+            <div class="pillar-line"></div>
+            <div class="pillar-main">权限管控 · 边界隔离<br>全链路追踪回放</div>
+            <div class="pillar-sub">让所有外部财务 Agent<br>绕不开我们的持牌通道</div>
+          </div>
+          <div class="card card-green pillar-card">
+            <div class="pillar-tag">03 · 质量尺子</div>
+            <div class="pillar-title">私有数据集 + 评测门禁</div>
+            <div class="pillar-line"></div>
+            <div class="pillar-main">工单 / 改配 / 税局报错<br>顺手沉淀私有裁决事实</div>
+            <div class="pillar-sub">当下驱动评测与 RAG<br>未来进可攻、退可守</div>
+          </div>
+        </div>
+        <div class="pill-banner">用 Agent 平台做杠杆：88 人团队撬动全球 40+ 国合规</div>
+      </div>
+    </section>
+
+    <!-- Slide 10: How YOU Appreciate in Value -->
+    <section class="slide" data-note="最后讲大家最关心的：在这个大形势下，待在我们部门干这件事，对你个人怎么升值？记住三条：第一，纯写 CRUD、人肉盯告警、只做 Demo 套壳的技能正在快速贬值，我们要主动甩掉它；第二，在这里你能拿到市面上极度稀缺的履历——不是玩具 AI，而是把隐性业务规则沉淀成高质量专业数据集和评测尺子，把 Agent 塞进 99.95% SLA、零容错强合规生产环境的实战 AgentOps 工程能力；第三，你在造平台、定门禁、建专业数据集，站在‘模型越强、底座杠杆越大’的顺风侧，而不是被模型替代的对立面。">
+      <div class="chapter-tag">09 · 对你个人的意义</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">干这件事，你个人怎么持续升值？</h2>
+        <div class="two-col">
+          <div class="card card-red">
+            <div class="card-header c-red">正在贬值的个人标签</div>
+            <ul class="med-list">
+              <li>纯写业务 CRUD<span class="sub-note">AI 产出 45×，拼手速毫无胜算</span></li>
+              <li>人肉救火与手工测试<span class="sub-note">第一批被自动化吞噬</span></li>
+              <li>只做玩具 Demo / 套壳<span class="sub-note">没有生产隔离与门禁，进不了大企业</span></li>
+            </ul>
+          </div>
+          <div class="card card-green">
+            <div class="card-header c-green">在这里攒下的稀缺筹码</div>
+            <ul class="med-list">
+              <li>驾驭 Agent 军团的指挥官<span class="sub-note">沉淀领域裁决标准与高质量数据集 · 掌控算力杠杆</span></li>
+              <li>强合规生产级 AgentOps 履历<span class="sub-note">99.95% SLA · 沙箱 / 网关 / 评测门禁实战</span></li>
+              <li>站在模型进化的顺风侧<span class="sub-note">底座与评测能力可跨行业复用，模型越强你越贵</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pill-banner">把时间押在“模型升级会放大你价值”的位置上</div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Closing -->
+    <section class="slide" data-note="最后一句话送给大家：不要再去捍卫正在归零的代码和旧分工。借着公司持牌合规的真实底盘，把我们的 Agent 平台、专业数据集和评测门禁做扎实——让我们每个人都成为驾驭 AI 军团、守住生产门禁的稀缺工程师。谢谢大家。">
+      <div class="slide-inner" style="gap: 32px;">
+        <div class="eyebrow">金蝶发票云 · AGENT 研发工程部</div>
+        <h1 class="hero-title">别去捍卫正在归零的代码<br><span class="c-green">做驾驭 AI 军团、守住生产门禁的人</span></h1>
+        <div class="pill-banner" style="margin-top: 12px;">模型越强，我们的底座越值钱，你越值钱</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+    <div class="notes-label">演讲备注 · SPEAKER NOTES（按 N 隐藏）</div>
+    <div class="notes-text" id="notesText"></div>
+  </aside>
+
+  <!-- Footer Controls -->
+  <div class="nav-bar">
+    <div class="nav-left">
+      <span class="page-indicator" id="pageIndicator">01 / 11</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" id="prevBtn">← 上一页</button>
+      <button class="nav-btn" id="nextBtn">下一页 →</button>
+      <button class="nav-btn" id="notesBtn">备注 (N)</button>
+      <button class="nav-btn" id="fsBtn">全屏 (F)</button>
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill" style="width: 9.09%"></div>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const pageIndicator = document.getElementById('pageIndicator');
+  const progressFill = document.getElementById('progressFill');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesText = document.getElementById('notesText');
+  const notesBtn = document.getElementById('notesBtn');
+  let current = 0;
+
+  function render(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    pageIndicator.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+    notesText.textContent = slides[current].dataset.note || '';
+  }
+
+  function toggleNotes() {
+    const open = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', open);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => render(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => render(current + 1));
+  notesBtn.addEventListener('click', toggleNotes);
+  document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      render(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      render(current - 1);
+    } else if (e.key === 'Home') {
+      render(0);
+    } else if (e.key === 'End') {
+      render(slides.length - 1);
+    } else if (e.key === 'n' || e.key === 'N') {
+      toggleNotes();
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+    }
+  });
+
+  render(0);
+</script>
+</body>
+</html>
