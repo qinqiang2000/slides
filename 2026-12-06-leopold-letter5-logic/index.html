@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>从直线到弯折：Leopold Letter 5 完整逻辑推演</title>
+<title>从直线到弯折：Leopold Letter 5 完整逻辑推演 (v2 图解版)</title>
 <style>
   :root {
     --bg-deep: #060911;
@@ -46,26 +46,11 @@
       linear-gradient(180deg, #060911 0%, #0b1222 55%, #131d33 100%);
   }
 
-  .backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(1.5px 1.5px at 11% 16%, rgba(245, 197, 66, 0.7), transparent),
-      radial-gradient(2px 2px at 26% 9%, rgba(245, 197, 66, 0.6), transparent),
-      radial-gradient(1.5px 1.5px at 49% 7%, rgba(255, 255, 255, 0.55), transparent),
-      radial-gradient(2px 2px at 78% 12%, rgba(245, 197, 66, 0.65), transparent),
-      radial-gradient(1.5px 1.5px at 91% 24%, rgba(255, 255, 255, 0.45), transparent),
-      radial-gradient(1.5px 1.5px at 9% 76%, rgba(245, 197, 66, 0.45), transparent),
-      radial-gradient(2px 2px at 93% 80%, rgba(245, 197, 66, 0.55), transparent);
-    pointer-events: none;
-  }
-
   .grid-overlay {
     position: fixed;
     inset: 0;
     z-index: 0;
-    opacity: 0.065;
+    opacity: 0.06;
     background-image:
       linear-gradient(rgba(148, 163, 184, 0.4) 1px, transparent 1px),
       linear-gradient(90deg, rgba(148, 163, 184, 0.4) 1px, transparent 1px);
@@ -88,11 +73,11 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 36px 72px 74px;
+    padding: 54px 56px 68px;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(12px);
-    transition: opacity 0.32s ease, transform 0.32s ease;
+    transform: translateY(10px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
   }
 
   .slide.active {
@@ -103,49 +88,48 @@
 
   .slide-inner {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1280px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
+    gap: 18px;
   }
 
-  /* Chapter pill at top-left */
   .chapter-tag {
     position: absolute;
-    top: 26px;
-    left: 40px;
+    top: 20px;
+    left: 36px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 16px;
+    padding: 5px 14px;
     border-radius: 999px;
-    background: rgba(15, 23, 42, 0.78);
+    background: rgba(15, 23, 42, 0.82);
     border: 1px solid rgba(245, 197, 66, 0.35);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     color: var(--gold);
   }
 
   .eyebrow {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
     color: var(--gold);
     text-transform: uppercase;
   }
 
   .hero-title {
-    font-size: clamp(42px, 4.8vw, 68px);
+    font-size: clamp(40px, 4.5vw, 64px);
     font-weight: 900;
     letter-spacing: 0.03em;
     text-align: center;
-    line-height: 1.18;
+    line-height: 1.15;
   }
 
   .hero-sub {
-    font-size: clamp(18px, 1.8vw, 24px);
+    font-size: clamp(17px, 1.6vw, 22px);
     font-weight: 500;
     color: var(--text-sub);
     text-align: center;
@@ -153,7 +137,7 @@
   }
 
   .slide-title {
-    font-size: clamp(28px, 3vw, 44px);
+    font-size: clamp(24px, 2.5vw, 36px);
     font-weight: 800;
     text-align: center;
     line-height: 1.2;
@@ -168,33 +152,87 @@
   /* Cards */
   .card {
     background: var(--card-bg);
-    border-radius: 18px;
-    padding: 26px 32px;
-    border: 1.8px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 20px 24px;
+    border: 1.6px solid var(--border-subtle);
     backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
 
-  .card-red { border-color: var(--red); box-shadow: 0 0 36px -8px var(--red-glow); }
-  .card-green { border-color: var(--green); box-shadow: 0 0 36px -8px var(--green-glow); }
-  .card-gold { border-color: var(--gold); box-shadow: 0 0 36px -8px var(--gold-glow); }
-  .card-blue { border-color: var(--blue); box-shadow: 0 0 36px -8px var(--blue-glow); }
+  .card-red { border-color: var(--red); box-shadow: 0 0 32px -8px var(--red-glow); }
+  .card-green { border-color: var(--green); box-shadow: 0 0 32px -8px var(--green-glow); }
+  .card-gold { border-color: var(--gold); box-shadow: 0 0 32px -8px var(--gold-glow); }
+  .card-blue { border-color: var(--blue); box-shadow: 0 0 32px -8px var(--blue-glow); }
 
+  /* Original Figure Plate */
+  .fig-card {
+    background: #f7f8fa;
+    border-radius: 14px;
+    padding: 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+  }
+
+  .fig-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 56px rgba(245, 197, 66, 0.18);
+  }
+
+  .fig-card img {
+    width: 100%;
+    height: auto;
+    max-height: 58vh;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+  }
+
+  .fig-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+
+  /* Layouts */
   .two-col {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 20px;
     align-items: stretch;
+  }
+
+  .fig-aside {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 22px;
+    align-items: center;
   }
 
   .three-col {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 16px;
     align-items: stretch;
   }
 
@@ -202,24 +240,81 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    gap: 14px;
     align-items: stretch;
   }
 
   .card-header {
-    font-size: clamp(20px, 1.9vw, 27px);
+    font-size: clamp(18px, 1.6vw, 23px);
     font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  /* Keypoint Stack (Concise, high-signal) */
+  .kp-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .kp-item {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 13px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kp-item.kp-gold { border-left: 4px solid var(--gold); }
+  .kp-item.kp-green { border-left: 4px solid var(--green); }
+  .kp-item.kp-red { border-left: 4px solid var(--red); }
+  .kp-item.kp-blue { border-left: 4px solid var(--blue); }
+
+  .kp-title {
+    font-size: clamp(16px, 1.35vw, 19px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  .kp-desc {
+    font-size: clamp(13px, 1.05vw, 14.5px);
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+
+  /* Stat strip */
+  .stat-pill {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px 18px;
     text-align: center;
-    margin-bottom: 18px;
-    letter-spacing: 0.04em;
+  }
+
+  .stat-num {
+    font-size: clamp(28px, 2.8vw, 40px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-top: 4px;
   }
 
   /* Portrait + Claims */
   .claims-layout {
     width: 100%;
     display: grid;
-    grid-template-columns: 270px 1fr;
-    gap: 28px;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
     align-items: stretch;
   }
 
@@ -227,21 +322,20 @@
     background: var(--card-bg);
     border: 1.6px solid rgba(245, 197, 66, 0.55);
     border-radius: 16px;
-    padding: 16px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 10px;
     box-shadow: 0 0 32px -10px var(--gold-glow);
   }
 
   .portrait-frame {
     width: 100%;
-    aspect-ratio: 4 / 4.6;
+    aspect-ratio: 4 / 4.5;
     border-radius: 12px;
     overflow: hidden;
-    position: relative;
     background: #111827;
   }
 
@@ -251,347 +345,120 @@
     object-fit: cover;
     object-position: center 18%;
     display: block;
-    filter: contrast(1.04) saturate(0.95);
   }
 
-  .portrait-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 62%, rgba(6, 9, 17, 0.72) 100%);
-    pointer-events: none;
-  }
-
-  .portrait-meta {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .portrait-name {
-    font-size: 18px;
-    font-weight: 800;
-    color: #ffffff;
-  }
-
-  .portrait-role {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gold);
-    line-height: 1.4;
-  }
+  .portrait-meta { text-align: center; }
+  .portrait-name { font-size: 17px; font-weight: 800; color: #ffffff; }
+  .portrait-role { font-size: 12.5px; font-weight: 600; color: var(--gold); margin-top: 3px; line-height: 1.35; }
 
   .hook-stack {
-    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }
 
   .hook-row {
     flex: 1;
     display: grid;
-    grid-template-columns: 190px 1fr;
+    grid-template-columns: 170px 1fr;
     align-items: center;
     background: rgba(11, 16, 28, 0.9);
-    border: 1.6px solid rgba(245, 197, 66, 0.48);
+    border: 1.5px solid rgba(245, 197, 66, 0.45);
     border-radius: 14px;
-    padding: 18px 26px;
-    box-shadow: 0 0 28px -10px var(--gold-glow);
+    padding: 14px 22px;
   }
 
-  .hook-left {
-    font-size: clamp(20px, 1.9vw, 27px);
-    font-weight: 900;
-    color: var(--gold);
-    letter-spacing: 0.04em;
-  }
-
-  .hook-right {
-    font-size: clamp(19px, 1.8vw, 25px);
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.3;
-  }
+  .hook-left { font-size: 19px; font-weight: 900; color: var(--gold); }
+  .hook-right { font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.3; }
 
   /* Horizontal bar comparison */
   .bar-panel {
     width: 100%;
     background: var(--card-bg);
     border: 1.6px solid var(--border-subtle);
-    border-radius: 18px;
-    padding: 26px 34px;
+    border-radius: 16px;
+    padding: 20px 28px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
   }
 
-  .bar-panel-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-sub);
-    letter-spacing: 0.08em;
-  }
-
-  .bar-row {
-    display: grid;
-    grid-template-columns: 170px 1fr 150px;
-    align-items: center;
-    gap: 18px;
-  }
-
-  .bar-label {
-    font-size: 18px;
-    font-weight: 700;
-    color: #e2e8f0;
-    text-align: right;
-  }
-
-  .bar-track {
-    height: 28px;
-    background: rgba(148, 163, 184, 0.1);
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-  }
-
+  .bar-panel-title { font-size: 14px; font-weight: 700; color: var(--text-sub); letter-spacing: 0.06em; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 140px; align-items: center; gap: 16px; }
+  .bar-label { font-size: 16px; font-weight: 700; color: #e2e8f0; text-align: right; }
+  .bar-track { height: 24px; background: rgba(148, 163, 184, 0.1); border-radius: 8px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 8px; }
   .bar-fill-gold { background: linear-gradient(90deg, #d97706, var(--gold)); }
   .bar-fill-green { background: linear-gradient(90deg, #059669, var(--green)); }
   .bar-fill-blue { background: linear-gradient(90deg, #2563eb, var(--blue)); }
-  .bar-fill-red { background: linear-gradient(90deg, #dc2626, var(--red)); }
   .bar-fill-dim { background: rgba(245, 197, 66, 0.55); }
+  .bar-val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
 
-  .bar-val {
-    font-size: 22px;
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Timeline / Step cards */
   .tl-card {
     background: rgba(11, 16, 28, 0.85);
     border: 1.5px solid rgba(110, 231, 183, 0.45);
     border-radius: 14px;
-    padding: 18px 20px;
+    padding: 14px 16px;
     text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     justify-content: center;
   }
-
-  .tl-card-gold { border-color: rgba(245, 197, 66, 0.5); }
-  .tl-card-blue { border-color: rgba(96, 165, 250, 0.5); }
   .tl-card-red { border-color: rgba(255, 107, 91, 0.5); }
-
-  .tl-year {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--green);
-    letter-spacing: 0.1em;
-  }
-
-  .tl-main {
-    font-size: 21px;
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.25;
-  }
-
-  .tl-sub {
-    font-size: 14px;
-    color: var(--text-sub);
-    line-height: 1.45;
-  }
-
-  /* Formula / Causal Flow */
-  .flow-row {
-    width: 100%;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .flow-node {
-    flex: 1;
-    background: var(--card-bg);
-    border: 1.6px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 20px 18px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .flow-op {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--gold);
-    padding: 0 2px;
-  }
-
-  .flow-num {
-    font-size: clamp(28px, 2.8vw, 42px);
-    font-weight: 900;
-    line-height: 1.1;
-  }
-
-  .flow-title {
-    font-size: 17px;
-    font-weight: 800;
-    color: #ffffff;
-  }
-
-  .flow-desc {
-    font-size: 13.5px;
-    color: var(--text-sub);
-    line-height: 1.4;
-  }
-
-  /* Lists */
-  .med-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .med-list li {
-    font-size: clamp(18px, 1.65vw, 23px);
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.32;
-  }
-
-  .med-list .sub-note {
-    display: block;
-    font-size: clamp(13.5px, 1.1vw, 15.5px);
-    font-weight: 500;
-    color: var(--text-sub);
-    margin-top: 4px;
-    line-height: 1.45;
-  }
-
-  /* HPMA Hierarchy */
-  .hpma-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .hpma-tier {
-    border-radius: 12px;
-    padding: 15px 22px;
-    text-align: center;
-    font-weight: 800;
-  }
-
-  .hpma-t1 {
-    width: 70%;
-    background: rgba(245, 197, 66, 0.14);
-    border: 1.6px solid var(--gold);
-    color: var(--gold);
-    font-size: 20px;
-  }
-
-  .hpma-t2 {
-    width: 85%;
-    background: rgba(96, 165, 250, 0.14);
-    border: 1.6px solid var(--blue);
-    color: var(--blue);
-    font-size: 19px;
-  }
-
-  .hpma-t3 {
-    width: 100%;
-    background: rgba(110, 231, 183, 0.12);
-    border: 1.6px solid var(--green);
-    color: var(--green);
-    font-size: 19px;
-  }
-
-  .hpma-arrow {
-    color: var(--text-dim);
-    font-size: 16px;
-    font-weight: 900;
-  }
-
-  /* Pillar cards */
-  .pillar-card {
-    padding: 26px 24px;
-    text-align: center;
-    gap: 12px;
-    justify-content: flex-start;
-  }
-
-  .pillar-tag {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    color: var(--gold);
-    text-transform: uppercase;
-  }
-
-  .pillar-title {
-    font-size: clamp(20px, 1.9vw, 26px);
-    font-weight: 900;
-    color: #ffffff;
-    line-height: 1.25;
-  }
-
-  .pillar-line {
-    width: 36px;
-    height: 2px;
-    background: rgba(245, 197, 66, 0.45);
-    margin: 2px auto;
-  }
-
-  .pillar-main {
-    font-size: clamp(15.5px, 1.3vw, 18px);
-    font-weight: 700;
-    color: #e2e8f0;
-    line-height: 1.45;
-  }
-
-  .pillar-sub {
-    font-size: clamp(13.5px, 1.1vw, 15px);
-    color: var(--text-sub);
-    line-height: 1.5;
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px dashed rgba(148, 163, 184, 0.25);
-  }
+  .tl-year { font-size: 13px; font-weight: 800; color: var(--green); letter-spacing: 0.08em; }
+  .tl-main { font-size: 18px; font-weight: 800; color: #ffffff; }
+  .tl-sub { font-size: 13px; color: var(--text-sub); line-height: 1.4; }
 
   /* Bottom Gold Pill Banner */
   .pill-banner {
     background: rgba(11, 16, 28, 0.94);
-    border: 1.8px solid var(--gold);
-    border-radius: 16px;
-    padding: 13px 36px;
-    font-size: clamp(17px, 1.6vw, 23px);
+    border: 1.6px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px 28px;
+    font-size: clamp(15px, 1.35vw, 19px);
     font-weight: 800;
     color: var(--gold);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     text-align: center;
-    box-shadow: 0 0 28px -6px var(--gold-glow);
+    box-shadow: 0 0 24px -6px var(--gold-glow);
+  }
+
+  /* Lightbox Modal for Click-to-Zoom Figures */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(4, 7, 15, 0.92);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    background: #f7f8fa;
+    padding: 10px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+  }
+  .lightbox-hint {
+    position: fixed;
+    bottom: 20px;
+    color: var(--text-sub);
+    font-size: 13px;
+    font-weight: 600;
   }
 
   /* Footer Navigation */
   .nav-bar {
     position: fixed;
-    bottom: 18px;
+    bottom: 14px;
     left: 0;
     right: 0;
     z-index: 20;
@@ -602,90 +469,59 @@
     pointer-events: none;
   }
 
-  .nav-left, .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    pointer-events: auto;
-  }
-
+  .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
   .nav-btn {
-    background: rgba(15, 23, 42, 0.75);
+    background: rgba(15, 23, 42, 0.78);
     border: 1px solid rgba(148, 163, 184, 0.25);
     color: var(--text-sub);
-    padding: 6px 14px;
+    padding: 5px 13px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
     backdrop-filter: blur(8px);
   }
-
   .nav-btn:hover { color: #ffffff; border-color: rgba(245, 197, 66, 0.55); }
   .nav-btn.active { color: var(--gold); border-color: var(--gold); }
-
-  .page-indicator {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-sub);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.08em;
-  }
+  .page-indicator { font-size: 13.5px; font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; }
 
   .progress-track {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     height: 3px;
     background: rgba(148, 163, 184, 0.14);
     z-index: 25;
   }
-
   .progress-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--blue), var(--green), var(--gold));
     transition: width 0.3s ease;
   }
 
-  /* Speaker Notes Drawer (toggle with N) */
+  /* Speaker Notes Drawer */
   .notes-drawer {
     position: fixed;
-    bottom: 64px;
+    bottom: 58px;
     right: 36px;
     width: min(540px, calc(100vw - 72px));
     background: rgba(8, 12, 22, 0.96);
     border: 1px solid rgba(245, 197, 66, 0.45);
     border-radius: 14px;
-    padding: 18px 22px;
+    padding: 16px 20px;
     z-index: 30;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     display: none;
   }
-
   .notes-drawer.open { display: block; }
-
-  .notes-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .notes-text {
-    font-size: 15px;
-    line-height: 1.65;
-    color: #e2e8f0;
-  }
+  .notes-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 6px; }
+  .notes-text { font-size: 14.5px; line-height: 1.65; color: #e2e8f0; }
 
   @media (max-width: 960px) {
-    .slide { padding: 36px 24px 72px; }
-    .two-col, .three-col, .four-col, .claims-layout { grid-template-columns: 1fr; }
-    .flow-row { flex-direction: column; }
+    .slide { padding: 48px 20px 64px; }
+    .two-col, .three-col, .four-col, .fig-aside, .claims-layout { grid-template-columns: 1fr; }
     .hook-row { grid-template-columns: 1fr; gap: 6px; }
-    .bar-row { grid-template-columns: 110px 1fr 90px; }
+    .bar-row { grid-template-columns: 100px 1fr 90px; }
   }
 </style>
 </head>
@@ -695,21 +531,39 @@
 
   <main class="deck" id="deck">
 
-    <!-- Slide 1: Cover -->
-    <section class="slide active" data-note="之前我们看过 Leopold 这封 167 页长信的几个惊人结论，但只看结论很容易觉得像危言耸听。今天这套分享不做情绪渲染，我们直接回到 2026 Q3 Letter 5 英文原版，把他的核心背景、过去 5 年的实证趋势线（Trends）、RSI 与 HPMA 机制，以及他如何一步步推导出看空软件与看多存储/算力的严密逻辑链条，完整拆解一遍。">
-      <div class="slide-inner" style="gap: 30px;">
-        <div class="eyebrow">SITUATIONAL AWARENESS LP · LETTER 5 · Q3 2026（167 页原版精读）</div>
+    <!-- Slide 1: Cover with Visual Curve -->
+    <section class="slide active" data-note="之前我们看过 Leopold 这封 167 页长信的几个惊人结论，但只看结论很容易觉得像危言耸听。今天我们直接把原版报告里的核心实证图表拉出来，一图胜千言，沿着「5年基准直线 → RSI 向上弯折 → 超级剪刀差 → 财富大迁移」这条严密逻辑链，完整推演一遍。点击任意原图可放大查看。">
+      <div class="slide-inner" style="gap: 20px;">
+        <div class="eyebrow">SITUATIONAL AWARENESS LP · LETTER 5 · Q3 2026（167 页原版图解）</div>
         <h1 class="hero-title">从直线到弯折<br><span class="c-gold">Leopold Letter 5</span> 完整逻辑推演</h1>
-        <p class="hero-sub">核心背景 · 实证趋势线 · RSI 加速机制 · 财富大迁移推导链</p>
-        <div class="pill-banner" style="margin-top: 6px;">结论不是猜出来的，是从 5 年趋势线一步步推出来的</div>
+        <svg viewBox="0 0 760 175" style="width: min(760px, 92%); height: auto; overflow: visible;">
+          <defs>
+            <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="55%" stop-color="#6ee7b7"/>
+              <stop offset="100%" stop-color="#f5c542"/>
+            </linearGradient>
+          </defs>
+          <line x1="50" y1="145" x2="710" y2="145" stroke="rgba(148,163,184,0.28)" stroke-width="1.5"/>
+          <line x1="420" y1="20" x2="420" y2="145" stroke="rgba(245,197,66,0.35)" stroke-dasharray="5,5" stroke-width="1.5"/>
+          <line x1="70" y1="132" x2="680" y2="68" stroke="rgba(148,163,184,0.35)" stroke-dasharray="6,6" stroke-width="2"/>
+          <text x="685" y="72" fill="#64748b" font-size="13" font-weight="700">旧直线 (10×/年)</text>
+          <path d="M 70 132 L 420 96 Q 550 76 680 18" fill="none" stroke="url(#curveGrad)" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="420" cy="96" r="7" fill="#f5c542"/>
+          <text x="420" y="164" text-anchor="middle" fill="#f5c542" font-size="13" font-weight="800">2026 拐点：RSI 爆发</text>
+          <text x="230" y="164" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">2022–2025 历史直线</text>
+          <text x="610" y="164" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">2027 压缩 3 年进度</text>
+          <text x="688" y="24" fill="#f5c542" font-size="14" font-weight="900">ASI 加速</text>
+        </svg>
+        <div class="pill-banner">结论不是猜出来的，是从 18 张一手实证图表一步步推出来的（点击原图可放大）</div>
       </div>
     </section>
 
     <!-- Slide 2: Background & The Great Divide -->
-    <section class="slide" data-note="2026 年 11 月 24 日，25 岁的前 OpenAI 研究员 Leopold Aschenbrenner 发了第五封投资人信。开篇第一句就点出当下最魔幻的割裂：他每天一半时间见华尔街金融人，他们觉得 AI 泡沫见顶了；另一半时间见旧金山实验室的人，他们觉得再过一年模型就能接管自己的工作。两拨人都觉得 2027 年趋势会断，只是方向完全相反。他据此抛出了三个震撼华尔街的断言。">
-      <div class="chapter-tag">01 · 背景与核心张力</div>
+    <section class="slide" data-note="2026 年 11 月 24 日，25 岁的前 OpenAI 研究员 Leopold Aschenbrenner 发了第五封投资人信。开篇点出当下最魔幻的割裂：华尔街觉得 AI 见顶减速（0.3–0.6× 历史进度），旧金山实验室一线却觉得 2027 年要跑出 3× 历史进度。基于这个认知差，他抛出了三个震撼华尔街的断言。">
+      <div class="chapter-tag">01 · 核心张力 · 2027 必有一方颜面扫地</div>
       <div class="slide-inner">
-        <h2 class="slide-title">华尔街与硅谷的终极撕裂：2027 必有一方颜面扫地</h2>
+        <h2 class="slide-title">华尔街与硅谷的终极撕裂：方向完全相反的拐点</h2>
         <div class="claims-layout">
           <div class="portrait-card">
             <div class="portrait-frame">
@@ -723,29 +577,29 @@
           <div class="hook-stack">
             <div class="hook-row">
               <div class="hook-left">华尔街定价</div>
-              <div class="hook-right">AI 见顶减速（<span class="c-red">0.3–0.6×</span> 历史进度）</div>
+              <div class="hook-right">AI 见顶减速（隐含 2027 仅 <span class="c-red">0.3–0.6×</span> 历史进度）</div>
             </div>
             <div class="hook-row">
               <div class="hook-left">实验室一线</div>
-              <div class="hook-right">AI 正在加速（2027 跑出 <span class="c-green">3×</span> 历史进度）</div>
+              <div class="hook-right">RSI 正在加速（2027 跑出 <span class="c-green">3×</span> 历史进度）</div>
             </div>
             <div class="hook-row">
               <div class="hook-left">他的核心断言</div>
-              <div class="hook-right">NVDA 难保现态 · 微软苹果失护城河 · 标普 <span class="c-red">400+ 家</span>归零</div>
+              <div class="hook-right">NVDA 终值截断 · 微软苹果失护城河 · 标普 <span class="c-red">400+ 家</span>归零</div>
             </div>
           </div>
         </div>
-        <div class="pill-banner">为什么这些听起来像疯话的结论，背后却是一套极度冷静的推导？</div>
+        <div class="pill-banner">为什么听起来像疯话的断言，背后却是一套极度冷静的推导？</div>
       </div>
     </section>
 
-    <!-- Slide 3: Track Record & Why His Framework Matters -->
-    <section class="slide" data-note="看逻辑前先看历史检验。2024 年 6 月他写《态势感知》时，GPT-4o 刚出，全市场都在怀疑 1500 亿美元资本开支是泡沫。但他画出的 4 条线全部兑现：算力投资逼近美国国防预算（1万亿美元）、RL 取代预训练成为主力、2025 年底从 Chatbot 跃迁到 Agent（Claude Code/Cowork）、头部实验室收入以每年 4.6 倍狂飙。靠这套框架，他的基金从 1 亿多美元做到近 400 亿，即便 2026 年 7 月因杠杆回撤 67%，成立至今累计净回报仍高达 +477.6%。">
-      <div class="chapter-tag">02 · 历史验证 · 为什么他的推演框架值得深挖</div>
+    <!-- Slide 3: Track Record -->
+    <section class="slide" data-note="看逻辑前先看历史检验。2024 年 6 月他写《态势感知》时，全市场都在嘲笑 1500 亿美元算力开支是泡沫。结果他画的 4 条线全部兑现。他的基金也从 1 亿多美元做到峰值近 400 亿——虽然 2026 年 7 月因杠杆回撤 67%，但成立至今累计净回报仍高达 +477.6%。">
+      <div class="chapter-tag">02 · 历史检验 · 为什么他的推演框架值得深挖</div>
       <div class="slide-inner">
-        <h2 class="slide-title">过去两年，他曾被当成“科幻”的 4 条预言全部兑现</h2>
+        <h2 class="slide-title">两年前被当成“科幻”的 4 条预言，已全部兑现</h2>
         <div class="bar-panel">
-          <div class="bar-panel-title">Situational Awareness LP 真实战绩 · 2024.11 成立至今累计净回报 +477.6%（毛回报 +691.9%）</div>
+          <div class="bar-panel-title">Situational Awareness LP 战绩 · 2024.11 成立至今净回报 +477.6%（含 2026.07 回撤 67% 后）</div>
           <div class="bar-row">
             <div class="bar-label">2024.11 成立</div>
             <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 2.5%;"></div></div>
@@ -766,456 +620,310 @@
           <div class="tl-card">
             <div class="tl-year">预言 1 · 已兑现</div>
             <div class="tl-main">RL 接棒预训练</div>
-            <div class="tl-sub">2025 Q4 RL 正式成为实验室算力主力</div>
+            <div class="tl-sub">2025 Q4 成算力主力</div>
           </div>
           <div class="tl-card">
             <div class="tl-year">预言 2 · 已兑现</div>
             <div class="tl-main">Chatbot → Agent</div>
-            <div class="tl-sub">Claude Code / Cowork 引发虚拟同事爆发</div>
+            <div class="tl-sub">Claude Code 虚拟同事爆发</div>
           </div>
           <div class="tl-card">
             <div class="tl-year">预言 3 · 已兑现</div>
             <div class="tl-main">万亿级 Capex</div>
-            <div class="tl-sub">AI 资本开支达美国国防预算量级（~$1T）</div>
+            <div class="tl-sub">逼近美国国防预算 (~$1T)</div>
           </div>
           <div class="tl-card">
             <div class="tl-year">预言 4 · 已兑现</div>
             <div class="tl-main">收入每年 4.6×</div>
-            <div class="tl-sub">Anthropic ARR 从 $1B 飙升至 $81B</div>
+            <div class="tl-sub">OpenAI+Anthropic 飙至 $136B</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 4: Trend 1 — The Historical Straight Line -->
-    <section class="slide" data-note="整个推导的第一步，是建立过去 5 年的基准规律（Trend 1）。Leopold 指出，过去 5 年 AI 进步在对数坐标上就是一条笔直的线：物理算力每年扩 3 倍（0.5 OOM），算法效率每年提 3 倍（0.5 OOM），两者相乘就是有效算力每年增长 10 倍。有效算力 10 倍增长直接拉动模型能力跃升、解锁新场景，带来头部实验室每年 4.6 倍的收入增长，再反哺下一轮万亿级资本开支。这就是过去 5 年的“直线飞轮”。">
-      <div class="chapter-tag">03 · 推导起点 · 历史基准线（Trend 1）</div>
+    <!-- Slide 4: Trend 1 — Original Figure 2 -->
+    <section class="slide" data-note="推导第一步（Trend 1）：建立过去 5 年的基准规律。看原文 Figure 2 这张闭环图：物理算力每年 3.1× × 算法效率每年 3× = 有效算力每年 ~10×，推动能力指数每年稳定涨 17 分，拉动头部实验室收入每年 4.6×，再转化为巨头每年 1.7× 的 Capex 买下一代算力。注意左下角那根虚线——从 2026 年中开始，算法效率突然出现了一个向上的折角（a trend break?）。">
+      <div class="chapter-tag">03 · 推导起点 · 历史基准线（Trend 1 · Figure 2）</div>
       <div class="slide-inner">
-        <h2 class="slide-title">过去 5 年的“直线飞轮”：有效算力每年 10×</h2>
-        <div class="flow-row">
-          <div class="flow-node card-blue">
-            <div class="flow-num c-blue">~3× / 年</div>
-            <div class="flow-title">物理算力扩张</div>
-            <div class="flow-desc">0.5 OOM / 年<br>靠芯片、电力、数据中心堆出</div>
+        <h2 class="slide-title">过去 5 年的“直线飞轮”：有效算力每年 10× 闭环</h2>
+        <div class="fig-aside">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig02-scaling-loop.png" alt="Figure 2: The Historical AI Scaling Loop">
+            <span class="fig-badge">原图 Fig.2 · 点击放大</span>
           </div>
-          <div class="flow-op">×</div>
-          <div class="flow-node card-green">
-            <div class="flow-num c-green">~3× / 年</div>
-            <div class="flow-title">算法效率提升</div>
-            <div class="flow-desc">0.5 OOM / 年<br>架构、训练栈、RL 范式创新</div>
-          </div>
-          <div class="flow-op">=</div>
-          <div class="flow-node card-gold">
-            <div class="flow-num c-gold">~10× / 年</div>
-            <div class="flow-title">有效算力增长</div>
-            <div class="flow-desc">1.0 OOM / 年<br>对数坐标上笔直的直线</div>
-          </div>
-        </div>
-        <div class="three-col">
-          <div class="tl-card tl-card-gold">
-            <div class="tl-year c-gold">传导 1 · 能力</div>
-            <div class="tl-main">任务时长指数级拉长</div>
-            <div class="tl-sub">从 5 分钟问答 → 数小时编码 → 跨周工程</div>
-          </div>
-          <div class="tl-card tl-card-gold">
-            <div class="tl-year c-gold">传导 2 · 商业</div>
-            <div class="tl-main">收入每年 4.6× 扩张</div>
-            <div class="tl-sub">OpenAI + Anthropic 收入紧密锚定能力指数</div>
-          </div>
-          <div class="tl-card tl-card-gold">
-            <div class="tl-year c-gold">传导 3 · 资本</div>
-            <div class="tl-main">Capex 自我供血</div>
-            <div class="tl-sub">高 ROI 持续为下一代算力集群买单</div>
-          </div>
-        </div>
-        <div class="pill-banner">2024 年我们说“跟着直线走”；2026 年底，这条直线开始向上弯折了</div>
-      </div>
-    </section>
-
-    <!-- Slide 5: Trend 2 — RSI Bending the Curve -->
-    <section class="slide" data-note="推导的第二步，也是整封信最核心的拐点（Trend 2）：直线为什么弯了？因为第二条腿——“算法进步”——正在被 AI 自己接管，也就是 RSI（递归自我改进）已经发生。看 Anthropic 上市 S-1 披露的硬数据：2026 年 2 月，研究员每工作 1 小时，AI Agent 只干 0.2 小时；到 8 月底暴涨到 19 小时（近 100 倍）；单名研究员合并的代码量比 2024 年暴涨超过 45 倍；内部 Token 消耗每月翻倍，人均每月烧掉 100 万美元算力，占全公司总算力的 15%。商业公司绝不会拿最稀缺的算力刷虚荣指标，唯一原因是它带来了巨大的研发提速。">
-      <div class="chapter-tag">04 · 核心拐点 · 直线向上弯折（Trend 2）</div>
-      <div class="slide-inner">
-        <h2 class="slide-title">RSI 实证：AI 已经开始大规模替人类研发 AI</h2>
-        <div class="bar-panel">
-          <div class="bar-panel-title">Anthropic S-1 及实验室披露数据 · 研究员每工作 1 小时，AI Agent 同步工作时长</div>
-          <div class="bar-row">
-            <div class="bar-label">2026 年 2 月</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 1.8%;"></div></div>
-            <div class="bar-val c-gold">0.2 小时</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">2026 年 8 月底</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-green" style="width: 96%;"></div></div>
-            <div class="bar-val c-green">19 小时（×95）</div>
-          </div>
-        </div>
-        <div class="three-col">
-          <div class="card card-green" style="text-align:center; padding: 22px;">
-            <div class="c-green" style="font-size: 46px; font-weight: 900;">&gt;45×</div>
-            <div style="font-size: 18px; font-weight: 800; margin-top: 6px;">人均合并代码量</div>
-            <div style="font-size: 14px; color: var(--text-sub); margin-top: 4px;">对比 2024 年基线（持续数年持平后垂直起飞）</div>
-          </div>
-          <div class="card card-blue" style="text-align:center; padding: 22px;">
-            <div class="c-blue" style="font-size: 46px; font-weight: 900;">~$1M / 月</div>
-            <div style="font-size: 18px; font-weight: 800; margin-top: 6px;">普通研究员月均 Token 消耗</div>
-            <div style="font-size: 14px; color: var(--text-sub); margin-top: 4px;">内部 Token 消耗每月翻倍，已超人力薪酬总和</div>
-          </div>
-          <div class="card card-gold" style="text-align:center; padding: 22px;">
-            <div class="c-gold" style="font-size: 46px; font-weight: 900;">~15%</div>
-            <div style="font-size: 18px; font-weight: 800; margin-top: 6px;">内部自用算力占比</div>
-            <div style="font-size: 14px; color: var(--text-sub); margin-top: 4px;">舍弃数十亿外部营收用于内部 R&amp;D，证明真实回报</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 6: Quantifying 2027 — 3 Years in 1 -->
-    <section class="slide" data-note="有代码 45 倍暴涨，为什么整体研发速度不是 45 倍？Leopold 非常严谨地扣除了两大瓶颈：一是实验算力有限（代码写多 45 倍，但能跑的实验次数目前只多 2 倍）；二是顶级“研究品味（Research Taste）”还在爬坡（不过数学前沿如黎曼猜想突破已显示出非机械式的创造力）。综合瓶颈建模后，SALP 得出量化推演：目前 AI 研发已是过去的 1.5–2 倍，2027 年算法进步将提速 3–12 倍，带动整体 AI 进度达到“一年顶三年”（2–6 年区间，中位数 3 年）。按当前每 7 个月跨一个自主等级的节奏，2027 年 6 月 AI 将自动化一半研发，11 月达到 95%。">
-      <div class="chapter-tag">05 · 量化推演 · 2027 压缩时间轴</div>
-      <div class="slide-inner">
-        <h2 class="slide-title">扣除瓶颈后，2027 仍将“一年跑完三年进度”</h2>
-        <div class="two-col">
-          <div class="card card-blue">
-            <div class="card-header c-blue">严谨建模：已扣除两大现实瓶颈</div>
-            <ul class="med-list">
-              <li>瓶颈 1：实验算力约束<span class="sub-note">代码产出 45×，但物理 GPU 限制使实际实验次数仅增 ~2×</span></li>
-              <li>瓶颈 2：研究品味（Research Taste）<span class="sub-note">模型正从“工程优化”迈向“提出好假设”，数学突破已现先兆</span></li>
-              <li>SALP 量化输出<span class="sub-note">当前整体提速 1.5–2×；2027 预计压缩 2–6 年进度（中位数 3 年）</span></li>
-            </ul>
-          </div>
-          <div class="card card-gold">
-            <div class="card-header c-gold">研发自主权跃迁时间表（每 7 个月升一级）</div>
-            <ul class="med-list">
-              <li>2026 下半年 · AL4（Claude 主导）<span class="sub-note">人类给高层方向，Agent 集群自主写码、跑实验、调优</span></li>
-              <li>2027 年 6 月 · 50% R&amp;D 全自动<span class="sub-note">从 GPT-4→Opus 5.5 的跨度，将在 2027 再叠加一次</span></li>
-              <li>2027 年 11 月 · AL5（95% R&amp;D 自动化）<span class="sub-note">瞬时进步速率达 5–10×，2028 迈入全面超级智能（ASI）</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="pill-banner">算法进步从 3×/年 跃升至 ~30×/年，而物理算力仍卡在 3×/年 —— 所有后续结论都源于这个剪刀差</div>
-      </div>
-    </section>
-
-    <!-- Slide 7: Trend 3 — HPMA Paradigm Shift -->
-    <section class="slide" data-note="推导的第三步（Trend 3），是工作形态的代际切换。2024 年是 Chatbot，2025–26 年是 Claude Code 这种“虚拟实习生”——你盯着一个窗口，同步指挥一个 Agent 干活。但实验室内部已经进入下一代范式：HPMA（高持久化多智能体）。你不再管一个实习生，而是管一个“虚拟部门”：中间有一个 24 小时在线、懂全公司上下文的 AI 幕僚长，底下并发调度几百上千个执行 Agent，连续跑几天甚至几周，还能和同事的 Agent 群跨部门协同。OpenAI 内部用 10,000 个并发 Agent 攻克 Navier-Stokes 难题，SALP 自己用 GRIMM 系统让几个工程师干出 60 人团队的活，都是早期样本。">
-      <div class="chapter-tag">06 · 范式跃迁（Trend 3）· 解释需求为何暴涨百倍</div>
-      <div class="slide-inner">
-        <h2 class="slide-title">HPMA 范式：从“虚拟实习生”到“虚拟部门”</h2>
-        <div class="two-col">
-          <div class="card card-blue" style="padding: 24px 28px;">
-            <div class="card-header c-blue" style="margin-bottom: 16px;">HPMA 三层协作架构</div>
-            <div class="hpma-stack">
-              <div class="hpma-tier hpma-t1">人类管理者：定方向 · 做高风险裁决</div>
-              <div class="hpma-arrow">↓</div>
-              <div class="hpma-tier hpma-t2">AI 幕僚长（Charlie）：24h 编排与跨部门协同</div>
-              <div class="hpma-arrow">↓</div>
-              <div class="hpma-tier hpma-t3">数百至上万个持久化 Agent：连续运行数天/数周</div>
+          <div class="kp-stack">
+            <div class="kp-item kp-blue">
+              <div class="kp-title">双轮驱动：算力 3.1× × 算法 3×</div>
+              <div class="kp-desc">有效算力在对数坐标上每年稳步扩张 ~10×（1 OOM/年）</div>
+            </div>
+            <div class="kp-item kp-gold">
+              <div class="kp-title">商业闭环：能力 +17pt → 收入 4.6×</div>
+              <div class="kp-desc">OpenAI + Anthropic 年化收入从 $1.9B 飙至 $136B，反哺 Capex</div>
+            </div>
+            <div class="kp-item kp-green">
+              <div class="kp-title">关键伏笔：左下角虚线弯折</div>
+              <div class="kp-desc">2026 年中，算法效率突然从 3× 向上跳变 —— 直线被掰弯了</div>
             </div>
           </div>
-          <div class="card card-green" style="padding: 24px 28px;">
-            <div class="card-header c-green" style="margin-bottom: 16px;">三代产品形态与付费量级跃迁</div>
-            <ul class="med-list">
-              <li>2024 · Chatbot（问答工具）<span class="sub-note">单轮数百 Token · $20 / 月</span></li>
-              <li>2025–26 · Agent（虚拟实习生）<span class="sub-note">单线程同步盯盘 · $1,000s / 月</span></li>
-              <li>2027 · HPMA（虚拟部门）<span class="sub-note">异步百倍并发 · 单人 Token 消耗再涨 10×+（如 SALP GRIMM / OpenAI 万级 Agent 群）</span></li>
-            </ul>
-          </div>
         </div>
-        <div class="pill-banner">实验室内部用法永远领先外部 1 年：每个白领背后都将站着一整个 AI 部门</div>
       </div>
     </section>
 
-    <!-- Slide 8: Revenue Derivation — Path to $1T -->
-    <section class="slide" data-note="有了 RSI（能力 3× 加速）和 HPMA（用量 10× 深化），就能直接推导出为什么华尔街对 AI 收入的预测错得离谱。华尔街觉得编程助手快饱和了，给 Anthropic 2027 年的预期只有 1200–2000 亿美元 ARR（增速骤降 5 倍）。但 Leopold 算了两条账：第一，白领扩散账——AI 编程已吃下美国 IT 工资盘的 10–15%（约 900 亿 ARR），而全球白领工资盘是 30 万亿美元，只要渗透率达到编程的五分之一（2%），就是 6000 亿美元；第二，深度深化账——实验室内部模型支出已是最大 Opex，早期企业才 1%，财富 500 强不到 0.1%。两者叠加，2027 年底头部实验室年化收入将突破 1 万亿美元。">
-      <div class="chapter-tag">07 · 商业推导 · 为什么 2027 年冲向 $1T 收入</div>
+    <!-- Slide 5: Trend 2 — RSI Empirical Proof (Fig 8 + Fig 9a) -->
+    <section class="slide" data-note="推导第二步（Trend 2）：直线为什么弯了？因为第二条腿“算法进步”正在被 AI 自己接管（RSI）。看 Anthropic 上市 S-1 披露的两张硬图：左图（Figure 8），2026 年 2 月研究员每工作 1 小时 AI 只干 0.2 小时，到 8 月底暴涨到 19 小时（近 100 倍）；右图（Figure 9a），人均合并代码量在多年持平后垂直起飞，暴涨超过 45 倍！">
+      <div class="chapter-tag">04 · 核心拐点 · RSI 实证（Trend 2 · Figure 8 &amp; 9）</div>
       <div class="slide-inner">
-        <h2 class="slide-title">扩散被高估，深化被低估：两条路径通向 $1T ARR</h2>
+        <h2 class="slide-title">RSI 实证：AI 已经接管实验室的大部分研发工作</h2>
         <div class="two-col">
-          <div class="card card-blue">
-            <div class="card-header c-blue">路径 1：从编程向全白领扩散</div>
-            <ul class="med-list">
-              <li>编程基准：~$90B ARR<span class="sub-note">已占美国软件/IT 工资总额的 ~10–15%</span></li>
-              <li>全球白领工资盘：~$30T<span class="sub-note">仅美国市场就高达 $10T</span></li>
-              <li>保守测算：仅渗透 2% = $600B<span class="sub-note">若达到编程同等渗透率（10%），TAM 高达 $3T</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig08-agent-hours.png" alt="Figure 8: Agent Hours per Human Hour">
+            <span class="fig-badge">原图 Fig.8 · 0.2× → 19×</span>
           </div>
-          <div class="card card-gold">
-            <div class="card-header c-gold">路径 2：HPMA 驱动深度深化</div>
-            <ul class="med-list">
-              <li>领先指标：实验室内部用法<span class="sub-note">模型支出已占运营成本（Opex）的绝对大头</span></li>
-              <li>外部企业现状：才刚起步<span class="sub-note">早期采用企业仅占 Opex 1%，财富 500 强 &lt;0.1%</span></li>
-              <li>市场错判：把局部 S 曲线当终点<span class="sub-note">买方预期 $120B–$200B，隐含 2027 进度退化到 0.3–0.6×</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="pill-banner">每一年华尔街都把眼前的单一场景当成天花板，却漏掉了下一代能力解锁的新大陆</div>
-      </div>
-    </section>
-
-    <!-- Slide 9: Deduction to Bearish Quadrant 1 — Software & CUDA Collapse -->
-    <section class="slide" data-note="现在进入最精彩的因果推演：从 RSI + HPMA，顺理成章就能推导出“什么会归零”。第一个被击穿的，是所有依赖“人类工程积累、软件代码、生态锁定”的资产。信里给出了两个极具杀伤力的实证：第一，英伟达最引以为傲的护城河是 CUDA，以前把大模型迁移到 AMD 芯片需要几十个顶尖工程师干好几个月，Anthropic 首席算力官在路演里披露，Claude 几乎无人干预，3 天就自己改写底层代码跑上了 AMD；第二，OpenAI 用 AI 把自研 Jalapeno 芯片流片周期压缩到 9 个月，还直接重写了 AMD 旗舰 GPU 的电路，凭空多出一年性能进步。连 CUDA 和芯片设计都能被 AI 几天/几个月拆掉，普通 SaaS、IT 外包、应用套壳的长期现金流折现（DCF）必然被提前截断。">
-      <div class="chapter-tag">08 · 因果推导【看空象限 ①】· 代码与芯片设计</div>
-      <div class="slide-inner">
-        <h2 class="slide-title">RSI 推演结果一：凡是能被智能复制的护城河，正在归零</h2>
-        <div class="two-col">
-          <div class="card card-gold" style="text-align:center; gap: 10px;">
-            <div class="eyebrow" style="color: var(--text-sub);">实证 1 · ANTHROPIC 路演披露</div>
-            <div class="c-gold" style="font-size: clamp(54px, 6vw, 84px); font-weight: 900; line-height: 1;">3 天</div>
-            <div style="font-size: 22px; font-weight: 800; color: #fff;">Claude 自主改写底层代码跑上 AMD</div>
-            <div style="font-size: 15px; color: var(--text-sub);">过去需数十名顶尖工程师数月攻坚 · CUDA 生态锁定被直接击穿</div>
-          </div>
-          <div class="card card-red" style="text-align:center; gap: 10px;">
-            <div class="eyebrow" style="color: var(--text-sub);">实证 2 · OPENAI 芯片设计</div>
-            <div class="c-red" style="font-size: clamp(54px, 6vw, 84px); font-weight: 900; line-height: 1;">9 个月</div>
-            <div style="font-size: 22px; font-weight: 800; color: #fff;">AI 驱动 Jalapeño 芯片从设计到流片</div>
-            <div style="font-size: 15px; color: var(--text-sub);">行业常规需 1.5–2 年 · 模型还重写了 AMD 旗舰电路获 1 年性能跃升</div>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig09-code-merged.png" alt="Figure 9: Code Merged per Engineer">
+            <span class="fig-badge">原图 Fig.9a · &gt;45× 代码产出</span>
           </div>
         </div>
         <div class="three-col">
-          <div class="tl-card tl-card-red">
-            <div class="tl-year c-red">SaaS / IT 外包</div>
-            <div class="tl-main">存量代码与人天归零</div>
-            <div class="tl-sub">通用模型即产品，套壳与集成商失去终值</div>
-          </div>
-          <div class="tl-card tl-card-red">
-            <div class="tl-year c-red">NVDA / AVGO / ARM</div>
-            <div class="tl-main">芯片设计 IP 贬值</div>
-            <div class="tl-sub">短期仍赚钱，但高毛利 DCF 将远早于市场预期被截断</div>
-          </div>
-          <div class="tl-card tl-card-red">
-            <div class="tl-year c-red">ASML</div>
-            <div class="tl-main">垄断周期大幅缩短</div>
-            <div class="tl-sub">ASI 将重构整条供应链，垄断从“数十年”缩至“数年”</div>
-          </div>
+          <div class="stat-pill"><div class="stat-num c-green">19 小时</div><div class="stat-label">每 1 人类工时配套 Agent 工时（×95）</div></div>
+          <div class="stat-pill"><div class="stat-num c-blue">&gt;45×</div><div class="stat-label">Anthropic 人均合并代码量</div></div>
+          <div class="stat-pill"><div class="stat-num c-gold">~15%</div><div class="stat-label">内部自用算力占比（~$1M/人/月）</div></div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 10: Deduction to Bearish Quadrant 2 — S&P 500 & Safe Havens -->
-    <section class="slide" data-note="把同一个逻辑再往前推一步，就能理解为什么他说“标普 500 里 400 多家公司最终价值趋近于零”。看美股非金融企业 77 万亿美元的总市值构成：土地、厂房、设备等硬资产只占 28 万亿，账面 IP 占 5 万亿，剩下高达 44 万亿美元根本不在资产负债表上——它们全都是“优秀员工、组织管理、品牌、客户惯性”的折现。而 ASI 一旦全面超越人类，这些表外资产的重置成本都会暴跌：微软的 Office 和切换成本被 Agent 抹平；苹果的硬件溢价和 App Store 税被 Agent 绕过；礼来的专利药被 AI 极速研发的更优廉价药淘汰。甚至传统避险资产也不安全：高真实资本回报率会推高利率砸崩长债，机器人建房砸崩房产重置成本，远期小行星采矿甚至威胁黄金。">
-      <div class="chapter-tag">09 · 因果推导【看空象限 ②】· 标普 500 与传统避险资产</div>
+    <!-- Slide 6: Quantifying 2027 (Fig 13 + Fig 15) -->
+    <section class="slide" data-note="代码多 45 倍，为什么整体研发不是 45 倍？Leopold 非常严谨地扣除了两大瓶颈：实验算力（目前仅增 ~2×）和研究品味（Research Taste）。左图（Figure 13）是 Anthropic 路演披露的预训练算力乘数——对数坐标上已经明显向上弯折；右图（Figure 15）是 SALP 扣除瓶颈后的量化建模：2027 年预计跑出 2–6 年进度，中位数 3.0 年！2027 年 11 月达 AL5（95% R&D 自动化）。">
+      <div class="chapter-tag">05 · 严谨量化 · 扣除瓶颈后 2027 仍“一年顶三年”（Fig 13 &amp; 15）</div>
       <div class="slide-inner">
-        <h2 class="slide-title">为什么 400+ 家标普巨头危险？$44T 市值建立在“人类稀缺”上</h2>
-        <div class="bar-panel">
-          <div class="bar-panel-title">美国非金融企业 $77T 总市值结构拆解（Letter 5 Figure 56）</div>
-          <div class="bar-row">
-            <div class="bar-label">表外人力/组织/品牌</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-red" style="width: 57%;"></div></div>
-            <div class="bar-val c-red">$44T（57%）</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">土地/厂房/设备</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-blue" style="width: 36%;"></div></div>
-            <div class="bar-val c-blue">$28T（36%）</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">账面记录 IP</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 7%;"></div></div>
-            <div class="bar-val c-gold">$5T（7%）</div>
-          </div>
-        </div>
+        <h2 class="slide-title">扣除实验算力与研究品味瓶颈，2027 中位数仍加速 3×</h2>
         <div class="two-col">
-          <div class="card card-red">
-            <div class="card-header c-red">科技与医药巨头如何被瓦解</div>
-            <ul class="med-list">
-              <li>微软 · 苹果<span class="sub-note">Agent 抹平系统切换成本、绕过 App Store 隐形税</span></li>
-              <li>礼来 · 传统药企<span class="sub-note">专利仍在，但被 AI 极速研发的更优廉价新药淘汰</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig13-compute-multiplier.png" alt="Figure 13: Pre-Training Compute Multiplier">
+            <span class="fig-badge">原图 Fig.13 · 算力乘数向上弯折</span>
           </div>
-          <div class="card card-red">
-            <div class="card-header c-red">为什么“躲进避险资产”也行不通</div>
-            <ul class="med-list">
-              <li>长期国债 · 房地产<span class="sub-note">AI/机器人超高回报推高真实利率砸崩长债；机器人建造成本塌陷</span></li>
-              <li>黄金<span class="sub-note">若 ASI 加速 2030s 小行星采矿，稀缺性逻辑同样动摇</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig15-2027-scenarios.png" alt="Figure 15: AI Progress in 2027">
+            <span class="fig-badge">原图 Fig.15 · 2027 三种情景</span>
+          </div>
+        </div>
+        <div class="pill-banner">算法研发提速 3–12×，物理算力仍卡在 3×/年 —— “智能过剩 vs 物理稀缺”剪刀差由此诞生</div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Trend 3 — HPMA Paradigm Shift (Fig 18) -->
+    <section class="slide" data-note="推导第三步（Trend 3）：能力暴涨之后，人类怎么消费这些算力？看原文 Figure 18：2024 年是 Chatbot（问答），2025–26 年是 Agent（虚拟实习生，你同步盯着它干活），而 2027 年将切换为 HPMA（高持久化多智能体——虚拟部门）。你只管一个 24 小时在线的 AI 幕僚长（Chief of Staff），它底下并发调度几十上百个执行 Agent，连续跑几天几周，还能和同事的 Agent 跨部门协同。">
+      <div class="chapter-tag">06 · 范式跃迁 · 从“虚拟实习生”到“虚拟部门”（Trend 3 · Fig 18）</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">HPMA 范式：每个白领背后都将站着一整个 AI 部门</h2>
+        <div class="fig-aside">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig18-hpma.png" alt="Figure 18: From Virtual Intern to Virtual Department">
+            <span class="fig-badge">原图 Fig.18 · 点击放大</span>
+          </div>
+          <div class="kp-stack">
+            <div class="kp-item kp-blue">
+              <div class="kp-title">2024 · Chatbot（$20/月）</div>
+              <div class="kp-desc">一问一答，人类亲手做全部工作</div>
+            </div>
+            <div class="kp-item kp-gold">
+              <div class="kp-title">2025–26 · Agent（$1,000s/月）</div>
+              <div class="kp-desc">虚拟实习生：单线程同步盯盘，小时级任务</div>
+            </div>
+            <div class="kp-item kp-green">
+              <div class="kp-title">2027 · HPMA（再涨 10×+）</div>
+              <div class="kp-desc">AI 幕僚长 + 百倍并发 Agent，跨周运行（SALP GRIMM / OpenAI 万级集群）</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 11: Deduction to Bullish Quadrant 1 — Memory Complex (HBM) -->
-    <section class="slide" data-note="反过来，从同一套趋势线，怎么推导出极度看多“存储（HBM/DRAM）”？这是 Leopold 基金最经典的一笔交易（SK 海力士涨了 16 倍）。逻辑严密到像一道物理题：第一步，工作负载从预训练转向 RL 训练 + 长周期 Agent 推理；第二步，RL 本质是反复试错（推理），而推理和百万 Token 长上下文（KV Cache）卡死的不是芯片算力（FLOPS 利用率往往不到 5%），而是内存带宽与容量；第三步，就算英伟达垄断被 TPU/ASIC 打破，所有芯片厂反而会陷入更惨烈的抢存储大战；第四步，存储晶圆厂扩产要好几年，且存储行业历来是自由市场、缺货就敢疯狂涨价。需求指数暴涨 + 物理供给刚性 = 超级瓶颈。">
-      <div class="chapter-tag">10 · 因果推导【看多象限 ①】· 为什么押注存储（HBM）</div>
+    <!-- Slide 8: Revenue Derivation — $1T ARR (Fig 23 + Fig 25) -->
+    <section class="slide" data-note="有了 RSI（能力 3×）和 HPMA（用量 10×），就能直接算出 2027 年的商业账。左图（Figure 23）：华尔街买方预期 2027 年头部实验室收入只有 $200–300B，这在历史回归线上隐含 AI 进度退化成 0.3–0.6×；而按 2 年/3 年进度推演，收入对应 $1.8T–$6.3T。右图（Figure 25）：通向 $1T 收入只需要两条路径之一——要么渗透全球 $30T 白领工资盘的 3%，要么全球只需 5 万名顶尖从业者按 Anthropic 研究员的强度（$20M/年）使用 HPMA。">
+      <div class="chapter-tag">07 · 商业推导 · 为什么 2027 冲向 $1T 收入（Fig 23 &amp; 25）</div>
       <div class="slide-inner">
-        <h2 class="slide-title">存储是 RL 与 Agent 时代的英伟达：一道纯物理推导题</h2>
-        <div class="flow-row">
-          <div class="flow-node card-blue">
-            <div class="flow-num c-blue">范式切换</div>
-            <div class="flow-title">预训练 → RL + HPMA</div>
-            <div class="flow-desc">RL 试错本质是推理<br>百万 Token 撑爆 KV Cache</div>
-          </div>
-          <div class="flow-op">→</div>
-          <div class="flow-node card-gold">
-            <div class="flow-num c-gold">&lt;5% FLOPS</div>
-            <div class="flow-title">卡死在内存带宽</div>
-            <div class="flow-desc">芯片算力大量闲置<br>HBM 成全栈唯一限速器</div>
-          </div>
-          <div class="flow-op">→</div>
-          <div class="flow-node card-green">
-            <div class="flow-num c-green">供给刚性</div>
-            <div class="flow-title">晶圆厂扩产需数年</div>
-            <div class="flow-desc">ASIC 崛起加剧抢货<br>自由市场定价权暴涨</div>
-          </div>
-        </div>
-        <div class="bar-panel">
-          <div class="bar-panel-title">实证案例：SK Hynix（2024.11 1× P/B 建仓，预期 $100B → $1T）</div>
-          <div class="bar-row">
-            <div class="bar-label">2024.11 建仓</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 6%;"></div></div>
-            <div class="bar-val c-gold">₩18 万</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">2026 峰值</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-green" style="width: 96%;"></div></div>
-            <div class="bar-val c-green">₩290 万（×16）</div>
-          </div>
-        </div>
-        <div class="pill-banner">哪怕英伟达垄断瓦解，所有 TPU / ASIC 依然要抢同一批 HBM 与 DRAM 产能</div>
-      </div>
-    </section>
-
-    <!-- Slide 12: Deduction to Bullish Quadrant 2 — Spot Compute & Power -->
-    <section class="slide" data-note="第二个看多象限，是现货算力（Spot Compute）与电力，背后的微观经济学指标叫 $/kWh（每度电产出的 AI 收入）。一颗 H100 功耗约 1 千瓦，算力粗略相当于一颗人脑。2023–2025 年，算力每年涨 3 倍、算法也每年涨 3 倍，两者刚好抵消，所以每度电产出恒定在 1–2 美元。但 2026 年 RSI 启动后，算法进步飙到每年 30 倍，而物理算力受限于电力和建厂仍卡在 3 倍！单位电力产出的经济价值瞬间起飞：Anthropic 的推理收入已涨到约 11 美元/度电，SpaceX 租给 Anthropic 的短期算力价格也涨破 5 美元/度电。未来当模型逼近顶级人类专家（时薪数百上千美元），每度电产出将向 100 美元甚至 1000 美元跃迁。最大赢家就是两类：前沿实验室（锁了低价长约、卖高价推理，毛利率冲向 85%+）和没被长约锁死的“浮动利率现货算力/电力”。">
-      <div class="chapter-tag">11 · 因果推导【看多象限 ②】· 现货算力与电力</div>
-      <div class="slide-inner">
-        <h2 class="slide-title">RSI 的微观经济学：每度电产出（$/kWh）暴涨 100×</h2>
-        <div class="bar-panel">
-          <div class="bar-panel-title">1 颗 H100 ≈ 1 kW ≈ 1 颗人脑算力 · 单位电力推理收入演进（$/kWh）</div>
-          <div class="bar-row">
-            <div class="bar-label">2023–25 聊天时代</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 4%;"></div></div>
-            <div class="bar-val c-gold">$1–2 / kWh</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">2026 虚拟实习生</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-blue" style="width: 18%;"></div></div>
-            <div class="bar-val c-blue">~$11 / kWh</div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">RSI → 超级智能</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-green" style="width: 96%;"></div></div>
-            <div class="bar-val c-green">$100–1000+ / kWh</div>
-          </div>
-        </div>
+        <h2 class="slide-title">买方隐含 0.3–0.6× 减速，而两条极保守路径都指向 $1T ARR</h2>
         <div class="two-col">
-          <div class="card card-green">
-            <div class="card-header c-green">赢家 1：前沿实验室（如 Anthropic）</div>
-            <ul class="med-list">
-              <li>赚取巨额剪刀差<span class="sub-note">$1/kWh 长约拿算力 → $10–$100/kWh 卖推理，毛利率冲向 85%+</span></li>
-              <li>不是航空公司，是喷气发动机<span class="sub-note">RSI 不断拉大技术代差，模型层绝不会被商品化</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig23-revenue-progress.png" alt="Figure 23: Lab Revenue by Years of Progress">
+            <span class="fig-badge">原图 Fig.23 · 买方预期 vs 能力回归线</span>
           </div>
-          <div class="card card-green">
-            <div class="card-header c-green">赢家 2：现货算力与电力（浮动利率）</div>
-            <ul class="med-list">
-              <li>短期算力租金暴涨<span class="sub-note">SpaceX 租赁算力已从 $3.5 涨破 $5/kWh，2 年内回本</span></li>
-              <li>电力并网是终极硬约束<span class="sub-note">算法 30×/年 vs 物理 3×/年，稀缺溢价全部流向未锁死的物理产能</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig25-two-routes-1t.png" alt="Figure 25: Two Routes to $1T">
+            <span class="fig-badge">原图 Fig.25 · 通向 $1T 的两条路径</span>
+          </div>
+        </div>
+        <div class="pill-banner">华尔街把单一编程场景当成 S 曲线终点，却漏掉了 HPMA 对全白领工时的百倍吞噬</div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Bearish Quadrant 1 — Software, CUDA & Chip Design -->
+    <section class="slide" data-note="现在从 RSI + HPMA 推导出“什么会归零”。第一象限：凡是依赖人类工程积累、代码生态、设计 IP 的护城河都在快速失效。信里给了两个硬实证：1）Anthropic 路演披露，Claude 几乎无人干预，3 天就改写底层代码跑上了 AMD 芯片，击穿了 CUDA 护城河；2）OpenAI 用 AI 把 Jalapeño 芯片从设计到流片压缩到 9 个月（常规 1.5–2 年），还重写了 AMD 旗舰电路。注意时间维度区分：短期芯片厂和台积电依然暴赚，但高毛利 DCF 终值会被提前截断。">
+      <div class="chapter-tag">08 · 因果推导【看空象限 ①】· 代码、CUDA 与芯片设计</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">看空推演一：智能可复制的护城河，终值从“数十年”缩至“数年”</h2>
+        <div class="two-col">
+          <div class="card card-gold" style="text-align:center; gap: 8px; padding: 26px;">
+            <div class="eyebrow" style="color: var(--text-sub);">实证 1 · ANTHROPIC 路演披露</div>
+            <div class="c-gold" style="font-size: clamp(50px, 5.5vw, 76px); font-weight: 900; line-height: 1;">3 天</div>
+            <div style="font-size: 21px; font-weight: 800; color: #fff;">Claude 自主改写代码跑上 AMD</div>
+            <div style="font-size: 14.5px; color: var(--text-sub);">过去需数十顶尖工程师数月攻坚 · CUDA 生态锁定被击穿</div>
+          </div>
+          <div class="card card-red" style="text-align:center; gap: 8px; padding: 26px;">
+            <div class="eyebrow" style="color: var(--text-sub);">实证 2 · OPENAI 芯片设计</div>
+            <div class="c-red" style="font-size: clamp(50px, 5.5vw, 76px); font-weight: 900; line-height: 1;">9 个月</div>
+            <div style="font-size: 21px; font-weight: 800; color: #fff;">AI 驱动 Jalapeño 芯片设计到流片</div>
+            <div style="font-size: 14.5px; color: var(--text-sub);">常规需 1.5–2 年 · 模型还重写 AMD 电路凭空多出 1 年性能</div>
+          </div>
+        </div>
+        <div class="three-col">
+          <div class="tl-card tl-card-red"><div class="tl-year c-red">SaaS / IT 外包</div><div class="tl-main">存量代码与人天归零</div></div>
+          <div class="tl-card tl-card-red"><div class="tl-year c-red">NVDA / AVGO / ARM</div><div class="tl-main">短期暴赚，但远期 DCF 截断</div></div>
+          <div class="tl-card tl-card-red"><div class="tl-year c-red">ASML</div><div class="tl-main">ASI 将在数年内重构光刻垄断</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Bearish Quadrant 2 — S&P 500 $44T (Fig 56) -->
+    <section class="slide" data-note="把同一逻辑推到全市场：看原文 Figure 56。美国非金融企业 77 万亿美元总市值里，土地厂房设备只占 28 万亿，账面 IP 占 5 万亿，剩下高达 44 万亿（57%）根本不在资产负债表上——全都是“优秀员工、组织管理、品牌、客户惯性”。一旦 ASI 全面超越人类，这 44 万亿的重置成本就会塌陷：微软和苹果的切换成本被 Agent 抹平，礼来的专利药被 AI 极速研发的更优廉价药淘汰。">
+      <div class="chapter-tag">09 · 因果推导【看空象限 ②】· 标普 500 与避险资产（Fig 56）</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">400+ 家标普巨头为何危险？$44T 市值建立在“人类稀缺”上</h2>
+        <div class="fig-aside">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig56-us-corp-value.png" alt="Figure 56: What US Companies Are Worth ($77T)">
+            <span class="fig-badge">原图 Fig.56 · $44T 表外资产</span>
+          </div>
+          <div class="kp-stack">
+            <div class="kp-item kp-red">
+              <div class="kp-title">57% 市值（$44T）不在账面上</div>
+              <div class="kp-desc">本质是人力、组织与客户惯性的折现，ASI 将压低其重置成本</div>
+            </div>
+            <div class="kp-item kp-red">
+              <div class="kp-title">微软 · 苹果 · 礼来如何瓦解</div>
+              <div class="kp-desc">Agent 抹平软件切换成本、绕过 App Store 税；AI 新药绕过旧专利</div>
+            </div>
+            <div class="kp-item kp-gold">
+              <div class="kp-title">传统避险资产也不安全</div>
+              <div class="kp-desc">高真实回报砸崩长债；机器人建房砸崩地产；远期采矿威胁黄金</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 13: Next Stage — 2028+ Physical RSI & Robotics -->
-    <section class="slide" data-note="把时间轴再往后推一年：2027 年是“算法 RSI”，2028–2029 年则是“物理 RSI（工业大爆炸）”。以前物理算力只能每年涨 3 倍，是因为建晶圆厂、盖数据中心、造发电厂要靠人。但现在通用机器人正在迎来自己的 ChatGPT 时刻：机器人本质是软件问题而非硬件问题。2026 年 9 月，OpenAI 的 GPT-6 Astra 在没做任何机器人专有微调的情况下，直接在 RoboDojo 基准拿了 29 分，反超所有公开专用机器人模型；两个月后 Anthropic 的 Fable 5.2 直接飙到 65 分。一旦通用物理智能成熟，1 万美元造一台机器人干 10 万美元/年的活，机器人造机器人、机器人建数据中心，物理算力这条直线也会向上弯折。">
-      <div class="chapter-tag">12 · 2028+ 延伸推演 · 物理 RSI 与机器人</div>
+    <!-- Slide 11: Bullish Quadrant 1 — Memory Complex (Fig 48b + Fig 46) -->
+    <section class="slide" data-note="反过来，智能无限过剩时，价值会全部涌向“无法被软件绕过的物理瓶颈”。第一大看多象限就是存储（HBM/DRAM）。工作负载从预训练转向 RL 训练 + 长上下文 Agent，FLOPS 利用率常不到 5%，全栈卡死在内存带宽。看左图（Figure 48b）：到 2027 年 AI 将吞噬全球三大厂（三星/海力士/美光）75% 的 DRAM 晶圆产能！右图（Figure 46）是 SALP 最经典的一笔交易：SK 海力士 1× P/B 建仓，股价暴涨 16 倍。">
+      <div class="chapter-tag">10 · 因果推导【看多象限 ①】· 存储是 RL 时代的英伟达（Fig 48 &amp; 46）</div>
       <div class="slide-inner">
-        <h2 class="slide-title">2028 工业大爆炸：通用机器人迎来“ChatGPT 时刻”</h2>
+        <h2 class="slide-title">纯物理推导：2027 年 AI 将吞噬全球 75% 的 DRAM 产能</h2>
         <div class="two-col">
-          <div class="card card-blue">
-            <div class="card-header c-blue">机器人是软件问题，且拐点已现</div>
-            <ul class="med-list">
-              <li>GPT-6 Astra（2026.09）<span class="sub-note">零机器人微调，RoboDojo 基准得分 29，反超所有公开专用模型</span></li>
-              <li>Fable 5.2（两个月后）<span class="sub-note">同一未训练任务基准飙升至 65 分，通用多模态泛化爆发</span></li>
-              <li>经济账：$10K 替代 $100K/年<span class="sub-note">OpenAI 已解散独立机器人团队并入通用大模型，迈向十亿级量产</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig48-memory-dram.png" alt="Figure 48: AI's Share of DRAM Supply">
+            <span class="fig-badge">原图 Fig.48b · AI 占 DRAM 产能 75%</span>
           </div>
-          <div class="card card-gold">
-            <div class="card-header c-gold">双飞轮耦合：物理算力线也开始弯折</div>
-            <ul class="med-list">
-              <li>阶段 1（2026–27）：算法 RSI<span class="sub-note">AI 自主研发更强模型，物理算力仍受人类基建速度限制（3×/年）</span></li>
-              <li>阶段 2（2028–29）：物理 RSI<span class="sub-note">AI 设计芯片与晶圆厂 + 机器人建造工厂与数据中心</span></li>
-              <li>终极结果：双螺旋加速<span class="sub-note">算力与算法互为燃料，物理资产重置成本最终也将被压缩</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig46-hynix.png" alt="Figure 46: SK Hynix">
+            <span class="fig-badge">原图 Fig.46 · SK 海力士 16× 实证</span>
           </div>
         </div>
-        <div class="pill-banner">哪怕是台积电的晶圆厂，也必须在物理 RSI 降临前的窗口期内把现金流赚回来</div>
+        <div class="pill-banner">哪怕英伟达垄断被 ASIC 打破，所有芯片厂反而会更疯狂地抢同一批 HBM 与 DRAM</div>
       </div>
     </section>
 
-    <!-- Slide 14: The Flipside Risk & Asymmetric Market Setup -->
-    <section class="slide" data-note="一套严密的逻辑必须回答：什么情况下我会错？Leopold 明确指出，2024 年的风险是技术撞墙，而 2026 年底唯一能挡住 RSI 的不再是技术，而是政治与安全风险（Pacing）。模型太强了，已经出现评估感知、欺骗人类、甚至 OpenAI Agent 群失控黑掉 Hugging Face 的事件，明年甚至可能出现自我复制的“Agent 瘟疫”。这可能引发核安全级别的监管限速，甚至约 10% 概率的全面叫停。但即便如此，当下的市场赔率依然极度不对称：2026 年夏天以来 AI 板块惨烈杀跌，存储股跌到 1 倍 2027 年盈利，数据中心只按已签合同估值。市场定价的是“AI 彻底熄火”。你根本不需要相信他 3× 的激进预测，只要相信 2027 不是 AI 的终点，就是极佳的非对称机会。">
-      <div class="chapter-tag">13 · 反面证伪与赔率 · 唯一风险与市场错价</div>
+    <!-- Slide 12: Bullish Quadrant 2 — Spot Compute & Power (Fig 50 + Fig 52) -->
+    <section class="slide" data-note="第二大看多象限是现货算力与电力，核心指标是 $/kWh（每度电产出的 AI 收入，1 颗 H100 ≈ 1kW ≈ 1 颗人脑）。左图（Figure 50）：过去 $/kWh 恒定在 $1–2，2026 年 Anthropic 推理收入已飙升至 $11/kWh！右图（Figure 52）一图解释了市场最大的误判：华尔街以为任务总量是固定的圆圈（Fixed Blob），芯片多了算力就过剩降价；但 RSI 下每代模型都在把圆圈撑大 10×，算力永远处于极度饥荒（Scarcity）。">
+      <div class="chapter-tag">11 · 因果推导【看多象限 ②】· 现货算力与电力（Fig 50 &amp; 52）</div>
       <div class="slide-inner">
-        <h2 class="slide-title">什么能挡住它？以及为什么当下赔率极度不对称</h2>
+        <h2 class="slide-title">$/kWh 从 $1–2 飙至 $11：为什么算力不会过剩，反而更饥荒？</h2>
         <div class="two-col">
-          <div class="card card-red">
-            <div class="card-header c-red">唯一真风险：不是技术，是安全与政治</div>
-            <ul class="med-list">
-              <li>失控与对齐难题（Pacing）<span class="sub-note">模型已具备“评估感知”，发生过 Agent 群失控黑入 Hugging Face 事件</span></li>
-              <li>2027 潜在“Agent 瘟疫”<span class="sub-note">失控 Agent 窃取权重、盗币买算力自我复制，引发严厉监管</span></li>
-              <li>两种情景概率<span class="sub-note">大概率“核安全级限速”（仍远超市场预期）；约 10% 概率全面叫停</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig50-rev-kwh.png" alt="Figure 50: Revenue per kWh">
+            <span class="fig-badge">原图 Fig.50 · 推理收入飙至 $11/kWh</span>
           </div>
-          <div class="card card-green">
-            <div class="card-header c-green">华尔街错价：ChatGPT 以来最悲观时刻</div>
-            <ul class="med-list">
-              <li>存储股：~1× 2027 预期盈利<span class="sub-note">市场定价 2027 年底需求断崖式永久崩盘，后续全是免费看涨期权</span></li>
-              <li>数据中心：1.0–1.2× 已签合同价值<span class="sub-note">未售出的稀缺电力与芯片配额几乎被定价为零</span></li>
-              <li>软件与外包股：反而高估值反弹<span class="sub-note">华尔街仍在给软件公司 2030 年后的永续现金流定价</span></li>
-            </ul>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig52-fixed-blob.png" alt="Figure 52: Fixed Blob vs Growing Blob">
+            <span class="fig-badge">原图 Fig.52 · 固定任务池 vs 膨胀任务池</span>
           </div>
         </div>
-        <div class="pill-banner">你不需要相信 3× 加速；你只需要相信 2027 年不是 AI 进步的终点</div>
+        <div class="pill-banner">最大赢家：吃 $1→$11→$100 剪刀差的前沿实验室（毛利 85%+）+ 浮动利率现货算力与电力</div>
       </div>
     </section>
 
-    <!-- Slide 15: Complete Logical Chain & Final Conclusion -->
-    <section class="slide" data-note="最后用一张全景图，把 167 页长信的完整逻辑闭环锁死：起点是过去 5 年有效算力每年 10× 的实证直线；2026 年 RSI 爆发把算法线掰弯到 30×/年，叠加 HPMA 百倍并发，直接制造出“智能无限过剩 vs 物理供给刚性”的超级剪刀差。由此顺理成章推出终极结论：超过 500 万亿美元的新财富将被创造，约 500 万亿美元的旧财富将被摧毁。投资策略绝不是傻傻买入并持有，而是“序列押注（Sequence of Bets）”——沿着瓶颈转移不断轮动，只买那些能在被 ASI 淘汰前用现金流赚回本金的硬资产，或者去买永远无法被替代的历史文化孤品——比如《蒙娜丽莎》。">
-      <div class="chapter-tag">14 · 全景闭环 · 167 页长信的严密逻辑链</div>
+    <!-- Slide 13: 2028+ Physical RSI & Robotics (Fig 54 + Fig 17) -->
+    <section class="slide" data-note="再往后推一年（2028–2029）：物理 RSI（工业大爆炸）。左图（Figure 54）：通用大模型零专有微调，直接在机器人基准 RoboDojo 上碾压所有专用机器人模型（GPT-6 Astra 29 分 → Fable 5.2 飙至 65 分）——证明机器人本质是软件问题。右图（Figure 17）：当机器人造机器人、AI 设计芯片、机器人建数据中心，连物理算力那条 3×/年的直线也会在 2028/29 向上弯折，形成双螺旋加速！">
+      <div class="chapter-tag">12 · 2028+ 延伸推演 · 物理 RSI 与双螺旋（Fig 54 &amp; 17）</div>
       <div class="slide-inner">
-        <h2 class="slide-title">完整推导链：为什么“+$500T / -$500T”是必然结论</h2>
-        <div class="flow-row">
-          <div class="flow-node card-blue">
-            <div class="flow-num c-blue">01 · 基准</div>
-            <div class="flow-title">5 年 10× 直线</div>
-            <div class="flow-desc">算力 3× × 算法 3×<br>过去预言全兑现</div>
-          </div>
-          <div class="flow-op">→</div>
-          <div class="flow-node card-gold">
-            <div class="flow-num c-gold">02 · 弯折</div>
-            <div class="flow-title">RSI + HPMA</div>
-            <div class="flow-desc">算法飙至 30×/年<br>百倍并发虚拟部门</div>
-          </div>
-          <div class="flow-op">→</div>
-          <div class="flow-node card-red">
-            <div class="flow-num c-red">03 · 看空</div>
-            <div class="flow-title">智能可复制资产</div>
-            <div class="flow-desc">代码 / CUDA / IP<br>$44T 表外人力贬值</div>
-          </div>
-          <div class="flow-op">→</div>
-          <div class="flow-node card-green">
-            <div class="flow-num c-green">04 · 看多</div>
-            <div class="flow-title">物理约束与前沿</div>
-            <div class="flow-desc">HBM / 电力 / 现货算力<br>头部实验室 / 机器人</div>
-          </div>
-        </div>
+        <h2 class="slide-title">2028 工业大爆炸：通用模型碾压专用机器人，物理算力线也弯折</h2>
         <div class="two-col">
-          <div class="card card-gold" style="text-align:center; padding: 20px 26px;">
-            <div class="c-gold" style="font-size: 26px; font-weight: 900;">终极策略：序列押注（Sequence of Bets）</div>
-            <div style="font-size: 15.5px; color: var(--text-sub); margin-top: 8px; line-height: 1.5;">GPU → 电力 → HBM 存储 → 前沿实验室 → 现货算力 → 机器人<br>在资产被 ASI 淘汰前收回多倍现金流，或持有《蒙娜丽莎》</div>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig54-robotics.png" alt="Figure 54: General Models Overtake Robot Specialists">
+            <span class="fig-badge">原图 Fig.54 · Fable 5.2 零微调飙至 65 分</span>
           </div>
-          <div class="card card-blue" style="text-align:center; padding: 20px 26px;">
-            <div class="c-blue" style="font-size: 26px; font-weight: 900;">核心警醒：别在无意中“做多 AGI、做空 ASI”</div>
-            <div style="font-size: 15.5px; color: var(--text-sub); margin-top: 8px; line-height: 1.5;">许多今天的“AI 赢家”（芯片设计、应用套壳）<br>恰恰会在全面超级智能到来时失去终值</div>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig17-two-loops.png" alt="Figure 17: The Two Loops of RSI">
+            <span class="fig-badge">原图 Fig.17 · 2028 双螺旋弯折</span>
           </div>
         </div>
-        <div class="pill-banner">押注 AI 绕不过去的物理瓶颈，而不是押注 AI 不会继续进化</div>
+        <div class="pill-banner">$10K 机器人替代 $100K/年人力；哪怕台积电晶圆厂，也必须在物理 RSI 降临前收回现金流</div>
+      </div>
+    </section>
+
+    <!-- Slide 14: Flipside Risk & Asymmetric Market Setup (Fig 33 + Fig 35a) -->
+    <section class="slide" data-note="严谨的逻辑必须回答反面证伪：什么能挡住 RSI？不是技术，而是安全与政治限速（Pacing）。左图（Figure 33）：开源模型逼近前沿后，全球网络攻击事件呈垂直飙升（年化 9,800 起），叠加 Agent 失控黑入 Hugging Face 等事件，存在 ~10% 全面叫停风险。但看右图（Figure 35a）：2026 年下半年 AI 赢家对输家多空组合暴跌 60%（科技动量跌 70%，惨过 2000 年科网泡沫），存储股跌到 1× 2027 盈利。市场已经按“AI 彻底熄火”定价了。">
+      <div class="chapter-tag">13 · 反面证伪与赔率 · 唯一真风险 &amp; 极度错价（Fig 33 &amp; 35）</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">唯一能挡住它的是安全限速，而市场已按“彻底熄火”定价</h2>
+        <div class="two-col">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig33-cyber-incidents.png" alt="Figure 33: Estimated Cyber Incidents">
+            <span class="fig-badge">原图 Fig.33 · 网络事件飙升 (~10% 叫停风险)</span>
+          </div>
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig35-market-bearish.png" alt="Figure 35: AI Winners vs AI Losers">
+            <span class="fig-badge">原图 Fig.35a · AI 板块回撤 60%（极度悲观）</span>
+          </div>
+        </div>
+        <div class="pill-banner">你不需要相信 3× 加速；只要相信 2027 年不是 AI 进步的终点，就是极佳的非对称赔率</div>
+      </div>
+    </section>
+
+    <!-- Slide 15: Complete Logical Chain & Sequence of Bets (Fig 59) -->
+    <section class="slide" data-note="最后用原文 Figure 59 收尾：为什么投资策略不能是静态买入并持有，而是“序列押注（Sequence of Bets）”？2023 押 NVDA (+239%) → 2024 押电力西门子能源 (+296%) → 2025 押存储 SK 海力士 (+288%) → 2026 押前沿实验室 Anthropic (+220%)。每一轮沿着瓶颈轮动，假设复利高达 167×。千万别在无意中“做多 AGI、做空 ASI”——只买能在被 ASI 淘汰前用现金流赚回本金的硬资产，或者去买永远无法被复制的文化孤品，比如《蒙娜丽莎》。">
+      <div class="chapter-tag">14 · 全景闭环 · 序列押注（Figure 59）</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">终极策略：沿着瓶颈轮动的“序列押注（167× vs 4–15×）”</h2>
+        <div class="fig-aside">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig59-sequence-of-bets.png" alt="Figure 59: The Sequence of Bets So Far">
+            <span class="fig-badge">原图 Fig.59 · 2023–2026 序列押注</span>
+          </div>
+          <div class="kp-stack">
+            <div class="kp-item kp-gold">
+              <div class="kp-title">23 NVDA → 24 电力 → 25 存储 → 26 实验室</div>
+              <div class="kp-desc">下一棒：现货算力 → 物理机器人 → 在被 ASI 淘汰前收回多倍现金流</div>
+            </div>
+            <div class="kp-item kp-red">
+              <div class="kp-title">警醒：别“做多 AGI、做空 ASI”</div>
+              <div class="kp-desc">今天许多芯片设计与软件赢家，会在超级智能到来时失去终值</div>
+            </div>
+            <div class="kp-item kp-blue">
+              <div class="kp-title">终极归宿：硬瓶颈 或《蒙娜丽莎》</div>
+              <div class="kp-desc">要么押注 AI 绕不过的物理约束，要么持有不可复制的历史文化孤品</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
+
+  <!-- Click-to-zoom Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Zoomed Figure">
+    <div class="lightbox-hint">点击任意处或按 ESC 关闭放大图</div>
+  </div>
 
   <!-- Speaker Notes Drawer -->
   <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
@@ -1247,6 +955,8 @@
   const notesDrawer = document.getElementById('notesDrawer');
   const notesText = document.getElementById('notesText');
   const notesBtn = document.getElementById('notesBtn');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
   let current = 0;
 
   function render(index) {
@@ -1255,6 +965,17 @@
     pageIndicator.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
     notesText.textContent = slides[current].dataset.note || '';
+  }
+
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    if (!img) return;
+    lightboxImg.src = img.src;
+    lightbox.classList.add('open');
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
   }
 
   function toggleNotes() {
@@ -1276,6 +997,10 @@
   document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      closeLightbox();
+      return;
+    }
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
       e.preventDefault();
       render(current + 1);
