@@ -672,10 +672,301 @@
     color: #e2e8f0;
   }
 
+  /* Deduction chains */
+  .chain-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .chain-row {
+    display: grid;
+    grid-template-columns: 156px 1fr 210px;
+    align-items: center;
+    gap: 18px;
+    background: var(--card-bg);
+    border: 1.5px solid rgba(110, 231, 183, 0.35);
+    border-radius: 14px;
+    padding: 15px 24px;
+    backdrop-filter: blur(12px);
+  }
+
+  .chain-badge {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid rgba(245, 197, 66, 0.4);
+    border-radius: 999px;
+    padding: 6px 12px;
+    text-align: center;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .chain-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: clamp(16px, 1.32vw, 19px);
+    font-weight: 700;
+    color: #e2e8f0;
+    line-height: 1.35;
+  }
+
+  .chain-node { color: #ffffff; }
+  .chain-arrow { color: var(--gold); font-weight: 900; }
+
+  .chain-result {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .chain-res-main {
+    font-size: clamp(18px, 1.45vw, 22px);
+    font-weight: 900;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chain-res-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+
+  /* Step-by-step row reveal */
+  .chain-list[data-reveal] .chain-row,
+  [data-reveal] > .step-item {
+    transition: opacity 0.32s ease, transform 0.32s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .chain-list[data-reveal] .chain-row.step-hidden,
+  [data-reveal] > .step-item.step-hidden {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+
+  .chain-list[data-reveal] .chain-row.step-current,
+  [data-reveal] > .step-item.step-current {
+    border-color: rgba(245, 197, 66, 0.75);
+    box-shadow: 0 0 28px -10px var(--gold-glow);
+  }
+
+  /* Illusion breaker cards */
+  .illusion-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .illusion-row {
+    display: grid;
+    grid-template-columns: 1fr 56px 1.25fr;
+    align-items: center;
+    gap: 16px;
+    background: var(--card-bg);
+    border: 1.6px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 22px 28px;
+    backdrop-filter: blur(12px);
+  }
+
+  .illusion-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .illusion-tag {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .illusion-title {
+    font-size: clamp(20px, 1.85vw, 25px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  .illusion-desc {
+    font-size: clamp(14px, 1.2vw, 17px);
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+
+  .illusion-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 26px;
+  }
+
+  .illusion-mid span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+
+  .slide[data-has-steps] .pill-banner {
+    transition: opacity 0.32s ease, transform 0.32s ease;
+  }
+
+  .slide[data-has-steps] .pill-banner.step-hidden {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+  }
+
+  /* Original figure plates (from Letter 5) */
+  .fig-card {
+    background: #f7f8fa;
+    border-radius: 14px;
+    padding: 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .fig-card img {
+    width: 100%;
+    height: auto;
+    max-height: 50vh;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+  }
+
+  .fig-sm img { max-height: 36vh; }
+
+  .fig-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .fig-aside {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .kp-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .kp-item {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 13px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .kp-gold { border-left: 4px solid var(--gold); }
+  .kp-green { border-left: 4px solid var(--green); }
+  .kp-red { border-left: 4px solid var(--red); }
+  .kp-blue { border-left: 4px solid var(--blue); }
+
+  .kp-title {
+    font-size: clamp(17px, 1.45vw, 21px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  .kp-desc {
+    font-size: clamp(14px, 1.15vw, 16px);
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+
+  .stat-pill {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-top: 4px;
+  }
+
+  .disclaimer {
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(4, 7, 15, 0.92);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    background: #f7f8fa;
+    padding: 10px;
+  }
+
   @media (max-width: 960px) {
     .slide { padding: 36px 24px 72px; }
-    .two-col, .three-col, .timeline-row, .claims-layout { grid-template-columns: 1fr; }
-    .hook-row { grid-template-columns: 1fr; gap: 6px; }
+    .two-col, .three-col, .timeline-row, .claims-layout, .fig-aside { grid-template-columns: 1fr; }
+    .hook-row, .chain-row, .illusion-row { grid-template-columns: 1fr; gap: 10px; }
+    .chain-result { text-align: left; }
     .bar-row { grid-template-columns: 110px 1fr 90px; }
   }
 </style>
@@ -687,11 +978,10 @@
   <main class="deck" id="deck">
 
     <!-- Slide 1: Cover -->
-    <section class="slide active" data-note="今天不讲空泛的AI趋势，借硅谷最火的一封167页投资人信，和大家聊上下两个半场：上半场看世界正在按什么速度剧变、为什么软件在归零而物理瓶颈在涨价；下半场彻底切回我们自己——金蝶发票云最值钱的底盘是什么、我们部门的 Agent 平台在造什么，以及在这里干活你怎么持续升值。">
+    <section class="slide active" data-note="今天不讲空泛的AI趋势，借硅谷最火的一封167页投资人信，和大家聊上下两个半场。上半场看三件事：世界正在按什么速度剧变、为什么软件在归零而物理瓶颈在涨价、对你自己的钱和投资意味着什么。中间穿插一条暗线：一个 25 岁的顶级头脑是怎么推演问题的，这套思维方式比任何具体结论都值钱。下半场落回 ERP（金蝶/SAP）与我们自己——金蝶发票云最值钱的底盘是什么、我们部门的 Agent 平台在造什么，以及在这里干活你怎么持续升值。">
       <div class="slide-inner" style="gap: 32px;">
-        <div class="eyebrow">写给未来一起打仗的团队</div>
         <h1 class="hero-title">AI 极速进化下<br><span class="c-red">什么会归零</span>，<span class="c-green">我们靠什么升值</span></h1>
-        <p class="hero-sub">Leopold 167 页信启示 · 我司护城河 · Agent 平台与个人筹码</p>
+        <p class="hero-sub">Leopold 167 页信启示 · 顶级头脑怎么推演 · 投资与业务判断 · 个人筹码</p>
         <div class="pill-banner" style="margin-top: 8px;">押注：AI 绕不过去的瓶颈</div>
       </div>
     </section>
@@ -731,19 +1021,19 @@
     </section>
 
     <!-- Slide 3: Why Believe Him -->
-    <section class="slide" data-note="因为这个人过去三年每一波都押在了市场前面，而且是用真金白银赚出来的。2023年他押英伟达缺GPU；2024年写165页《态势感知》精准预言推理算力和电力取代芯片成最大瓶颈；2025年重仓存储，SK海力士涨了16倍。他的基金2024年11月成立只有1亿多美元，一年半赚到近400亿（中间虽然因高杠杆回撤过，但成立至今累计净回报依然高达 +477%）。方向判断几乎没输过。">
+    <section class="slide" data-note="因为这个人过去三年每一波都押在了市场前面，而且是用真金白银赚出来的。2023年他押英伟达缺GPU；2024年写165页《态势感知》精准预言推理算力和电力取代芯片成最大瓶颈；2025年重仓存储，SK海力士涨了16倍。他的基金2024年11月成立只有1亿多美元，一年半做到峰值近400亿。注意另一面：2026年7月因为高杠杆回撤了67%，但成立至今累计净回报依然高达 +477.6%。方向判断几乎没输过，但方向对不等于不会被杠杆打穿，后面讲投资启示时会再回到这一点。">
       <div class="chapter-tag">02 · 为什么他的判断值得信</div>
       <div class="slide-inner">
         <h2 class="slide-title">连续三年押中每一波主线，真金白银跑出来的战绩</h2>
         <div class="bar-panel">
-          <div class="bar-panel-title">Situational Awareness LP 基金规模（美元） · 成立至今累计净回报 +477.6%</div>
+          <div class="bar-panel-title">Situational Awareness LP 基金规模（美元） · 含 2026.07 回撤 67% 后，成立至今累计净回报 +477.6%</div>
           <div class="bar-row">
             <div class="bar-label">2024.11 成立</div>
             <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 2.5%;"></div></div>
             <div class="bar-val c-gold">1 亿+</div>
           </div>
           <div class="bar-row">
-            <div class="bar-label">2026.06 底</div>
+            <div class="bar-label">2026.06 峰值</div>
             <div class="bar-track"><div class="bar-fill bar-fill-gold" style="width: 96%;"></div></div>
             <div class="bar-val c-gold">近 400 亿</div>
           </div>
@@ -768,40 +1058,100 @@
       </div>
     </section>
 
-    <!-- Slide 4: Core Engine — RSI -->
-    <section class="slide" data-note="这封167页信所有推演的唯一地基，就是 RSI——AI 开始自己研发 AI。这不是科幻，看 Anthropic 上市披露的内部真实数据：2026年2月，研究员每工作1小时，AI 智能体只帮着干0.2小时；短短半年后到8月底，变成了19小时，暴涨近100倍！人在睡觉，几百个AI在写代码跑实验。结果就是：现在AI研发速度已经是过去的1.5到2倍，明年2027年，一年就会压缩过去三年的进步。">
-      <div class="chapter-tag">03 · 整封信的地基</div>
+    <!-- Slide 4: Upstream Deduction Chains (Not Luck) -->
+    <section class="slide" data-has-steps="true" data-note="比业绩更值得信服的，是他完全不是靠运气蒙对的，而是有一套可复用的推演方法论——原文叫「从技术上游切入，而不是在下游数出货量」。连下游厂商和微软都是滞后指标（微软2025年春还削减了数据中心租约，结果Agent爆发后被迫高价补算力）。看他亲手跑通的四条推演链：1）存储第一跳：2024底预判AI转向RL与长任务，o1/o3验证后算出推理卡的是内存带宽和KV Cache、AI Lab芯片FLOPS利用率常不到5%，于是重仓海力士。2025年3月首访韩国见CEO郭鲁正，管理层自己都看淡不信；夏天卖方做空他们反而加仓换期权；秋冬利润暴涨7倍后CEO态度彻底反转，他们还牵线海力士与Anthropic首次会面、帮海力士守住长协有底价不设上限价，股价涨16倍。2）存储第二跳：DRAM断供后，长任务把KV Cache卸载到NAND比丢掉重算便宜得多，加上HBF提速与大厂产能全倾DRAM，2026年1月连英伟达KV Cache卸载方案都还没找到买家时，纯靠经济逻辑重仓闪迪（>27×）和铠侠。3）互联线：长上下文推理撞上芯片间互联墙，铜缆触达物理极限，提前押注Scale-up铜退光进重仓激光器龙头Lumentum——被纽约顶级投资人当白日梦的第二天，英伟达Rubin Ultra官宣光互联并投20亿美元锁产能。4）电力线：先押燃气轮机（西门子能源€50→€120），订单排满3年后沿供给曲线切到被嫌弃十年但能像半导体一样扩产的燃料电池Bloom Energy（$65→$345，Oracle签2.8GW），因为算力短租一年5000万美元/MW，多花50%买发电设备换提前半年上线是稳赚。这套从技术拐点反推硬瓶颈的方法，就是下半场我们审视金蝶和发票云的同一把尺子。">
+      <div class="chapter-tag">03 · 不是蒙对的 · 四条上游推演链</div>
       <div class="slide-inner">
-        <h2 class="slide-title">AI 开始替人类研发 AI（RSI 已发生）</h2>
-        <div class="bar-panel">
-          <div class="bar-panel-title">Anthropic 内部数据 · 研究员每工作 1 小时，AI 智能体工作时长</div>
-          <div class="bar-row">
-            <div class="bar-label">2026 年 2 月</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-dim" style="width: 1.8%;"></div></div>
-            <div class="bar-val c-gold">0.2 小时</div>
+        <h2 class="slide-title">每一笔十倍回报，都来自同一套技术上游推演</h2>
+        <div class="chain-list" data-reveal="true">
+          <div class="chain-row">
+            <div class="chain-badge">存储 · 第一跳</div>
+            <div class="chain-flow">
+              <span class="chain-node">o1 / o3 验证 RL 与长任务</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">推理卡内存带宽 &amp; KV Cache</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">全行业抢 HBM / DRAM</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">SK 海力士 ×16</div>
+              <div class="chain-res-sub">CEO 曾不信 → 利润暴涨 7×</div>
+            </div>
           </div>
-          <div class="bar-row">
-            <div class="bar-label">2026 年 8 月底</div>
-            <div class="bar-track"><div class="bar-fill bar-fill-green" style="width: 96%;"></div></div>
-            <div class="bar-val c-green">19 小时</div>
+          <div class="chain-row">
+            <div class="chain-badge">存储 · 第二跳</div>
+            <div class="chain-flow">
+              <span class="chain-node">DRAM 断供挤占产能</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">KV Cache 卸载 &amp; HBF</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">NAND 变智能刚需</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">闪迪 ×27+</div>
+              <div class="chain-res-sub">先于产业实证重仓 · 涨价 3×</div>
+            </div>
+          </div>
+          <div class="chain-row">
+            <div class="chain-badge">互联 · 铜退光进</div>
+            <div class="chain-flow">
+              <span class="chain-node">长上下文撞上芯片互联墙</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">铜缆触达物理极限</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">Scale-up 提前光互联</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">Lumentum 数倍</div>
+              <div class="chain-res-sub">英伟达投 $20 亿锁激光产能</div>
+            </div>
+          </div>
+          <div class="chain-row">
+            <div class="chain-badge">电力 · 供给曲线</div>
+            <div class="chain-flow">
+              <span class="chain-node">AI 年增数十 GW 缺电</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">燃气轮机排满 3 年</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">切向快扩产燃料电池</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">Bloom ×5+</div>
+              <div class="chain-res-sub">接力西门子 ×2.4 · 签 2.8GW</div>
+            </div>
           </div>
         </div>
-        <div class="two-col">
-          <div class="card card-blue" style="text-align:center; padding: 24px;">
-            <div class="c-blue" style="font-size: 52px; font-weight: 900;">1.5–2×</div>
-            <div style="font-size: 20px; font-weight: 700; margin-top: 6px;">当前 AI 研发速度 vs 过去</div>
+        <div class="pill-banner">核心方法论：像 AI Lab 战略团队一样从技术上游推演瓶颈，而非在下游数出货量</div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Core Engine — RSI -->
+    <section class="slide" data-note="这封167页信所有推演的唯一地基，就是 RSI——递归自我改进，也就是 AI 开始自己研发下一代 AI。注意看两张原图的统计对象：不是普通软件公司，而是造大模型的 Anthropic 研究部门。左图（过程端 · Fig 8）：2026年2月，造模型的研究员每工作1小时，Claude 只帮着干0.2小时；到8月底变成19小时，涨了近100倍，人均合并代码量也超过45倍。右图（结果端 · Fig 13）：AI 替研究员干活不是空转，Anthropic 路演披露的预训练算力乘数在对数坐标上已经明显向上弯折——说明模型真的在加速造出更强的下一代模型，这就是 RSI 闭环。而且 Leopold 很克制：代码多了45倍，他没有喊研发快45倍，而是扣掉实验算力（约2×）和研究品味（人的判断力）两大瓶颈，得出 2027 年依然一年顶三年（中位数 3×）。这个“判断力是 AI 替代不了的短板”请记住，下半场讲个人价值时会回到这里。">
+      <div class="chapter-tag">04 · 整封信的地基 · RSI 闭环实证（原图 Fig 8 &amp; 13）</div>
+      <div class="slide-inner" style="gap: 20px;">
+        <h2 class="slide-title">AI 开始替人类研发 AI（RSI 闭环已发生）</h2>
+        <div class="two-col" style="gap: 24px;">
+          <div class="fig-card fig-sm" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig08-agent-hours.png" alt="Figure 8: Agent Hours per Human Hour">
+            <span class="fig-badge">过程 · Fig.8：AI 帮造模型的研究员干活（0.2 → 19 小时）</span>
           </div>
-          <div class="card card-gold" style="text-align:center; padding: 24px;">
-            <div class="c-gold" style="font-size: 52px; font-weight: 900;">一年 = 三年</div>
-            <div style="font-size: 20px; font-weight: 700; margin-top: 6px;">2027 预计压缩 2–6 年历史进度</div>
+          <div class="fig-card fig-sm" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig13-compute-multiplier.png" alt="Figure 13: Pre-Training Compute Multiplier">
+            <span class="fig-badge">结果 · Fig.13：模型迭代效率曲线向上弯折</span>
           </div>
         </div>
+        <div class="three-col" style="gap: 18px;">
+          <div class="stat-pill"><div class="stat-num c-green">19 小时</div><div class="stat-label">AI 实验室研究员每 1 工时，Claude 帮干 19 小时</div></div>
+          <div class="stat-pill"><div class="stat-num c-blue">&gt;45×</div><div class="stat-label">Anthropic 造模型团队人均合并代码量</div></div>
+          <div class="stat-pill" style="border-color: var(--gold);"><div class="stat-num c-gold">≈3×</div><div class="stat-label">扣除算力 + 判断力后，2027 提速 2–6×（中位 3×）</div></div>
+        </div>
+        <div class="pill-banner">AI 造出更强 AI → 效率曲线向上弯折：哪怕扣掉瓶颈，2027 依然一年顶三年</div>
       </div>
     </section>
 
     <!-- Slide 5: Why Bearish on Software — '3 Days' -->
     <section class="slide" data-note="基于这个加速，他推导出两件直接决定行业生死的事。第一件：为什么看空软件和代码？看信里举的真实案例——英伟达最引以为傲的软件护城河是 CUDA，以前把大模型从英伟达迁移到 AMD 芯片需要顶尖团队干好几个月。现在 Anthropic 用自己的 AI，只花了 3 天，底层代码几乎全由 AI 自己改写，直接让 Claude 跑上了 AMD 芯片。连 CUDA 都能几天拆掉，普通企业软件的 CRUD 和界面代码，还算护城河吗？">
-      <div class="chapter-tag">04 · 为什么看空软件与代码</div>
+      <div class="chapter-tag">05 · 为什么看空软件与代码</div>
       <div class="slide-inner">
         <div class="card card-gold giant-box" style="width: 100%; max-width: 960px;">
           <div class="eyebrow" style="color: var(--text-sub);">ANTHROPIC 上市路演案例</div>
@@ -814,45 +1164,144 @@
     </section>
 
     <!-- Slide 6: Why Bullish on Memory / Compute / Power — HPMA -->
-    <section class="slide" data-note="第二件：为什么他反手极度看多存储、算力和电力？因为他预言未来的工作范式叫 HPMA——1个人只负责定方向、设门禁、拍板，中间是一个24小时在线的 AI 幕僚长，底下并发调度成百上千个执行 Agent。当每个岗位背后都站着几百个全天候干活的 Agent，长上下文和并发推理会直接把 HBM 存储、现货算力和电力撑爆。这就是存储和算力能持续拿高估值的底层逻辑。">
-      <div class="chapter-tag">05 · 为什么看多存储与算力</div>
-      <div class="slide-inner">
-        <h2 class="slide-title">HPMA 范式：1 个人背后站着几百个 Agent</h2>
-        <div class="two-col">
-          <div class="card card-blue" style="padding: 28px 30px;">
-            <div class="card-header c-blue" style="margin-bottom: 18px;">Leopold 预言：未来协作结构</div>
-            <div class="hpma-stack">
-              <div class="hpma-tier hpma-t1">人：定方向 · 设门禁 · 拍板</div>
-              <div class="hpma-arrow">↓</div>
-              <div class="hpma-tier hpma-t2">AI 幕僚长 · 全天候编排</div>
-              <div class="hpma-arrow">↓</div>
-              <div class="hpma-tier hpma-t3">并发调度成百上千执行 Agent</div>
+    <section class="slide" data-note="第二件：为什么他反手极度看多存储、算力和电力？看原文 Figure 18 这条时间线：2024 年是 Chatbot，一问一答；2025 到 2026 年是 Agent，相当于虚拟实习生，你得同步盯着它干活——这就是我们现在所处的阶段；2027 年将切换到 HPMA（高持久化多智能体），相当于虚拟部门：1个人只负责定方向、设门禁、拍板，中间是一个24小时在线的 AI 幕僚长，底下并发调度几十上百个执行 Agent，连续跑几天几周。当每个岗位背后都站着一个全天候干活的 AI 部门，长上下文和并发推理会直接把 HBM 存储、现货算力和电力撑爆。这就是存储和算力能持续拿高估值的底层逻辑。对我们的含义是：留给我们把底座建好的时间，大概就是 2026 到 2027 这一年。">
+      <div class="chapter-tag">06 · 为什么看多存储与算力（原图 Fig 18）</div>
+      <div class="slide-inner" style="gap: 22px;">
+        <h2 class="slide-title">HPMA 范式：每个岗位背后都将站着一整个 AI 部门</h2>
+        <div class="fig-aside">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig18-hpma.png" alt="Figure 18: From Virtual Intern to Virtual Department">
+            <span class="fig-badge">原图 Fig.18 · 点击放大</span>
+          </div>
+          <div class="kp-stack">
+            <div class="kp-item kp-blue">
+              <div class="kp-title">2024 · Chatbot</div>
+              <div class="kp-desc">一问一答，人亲手做全部工作</div>
+            </div>
+            <div class="kp-item kp-gold">
+              <div class="kp-title">2025–26 · Agent 虚拟实习生 <span class="c-gold">← 我们在这</span></div>
+              <div class="kp-desc">单线程，人同步盯着干，小时级任务</div>
+            </div>
+            <div class="kp-item kp-green">
+              <div class="kp-title">2027 · HPMA 虚拟部门</div>
+              <div class="kp-desc">人定方向 · 设门禁 · 拍板 → AI 幕僚长 → 并发调度上百执行 Agent，跨周运行</div>
+            </div>
+            <div class="kp-item kp-red">
+              <div class="kp-title">百倍并发撑爆物理瓶颈</div>
+              <div class="kp-desc">HBM 存储 · 现货算力租金 · 电力与并网，物理扩产跟不上</div>
             </div>
           </div>
-          <div class="card card-green" style="padding: 28px 32px;">
-            <div class="card-header c-green" style="margin-bottom: 20px;">百倍并发 → 撑爆物理瓶颈</div>
-            <ul class="med-list">
-              <li>HBM 存储产能<span class="sub-note">多 Agent 长上下文与并发吞吐暴涨</span></li>
-              <li>现货算力租金<span class="sub-note">24 小时推理消耗远超人类工时</span></li>
-              <li>电力与并网资源<span class="sub-note">物理扩产慢，供需缺口持续放大</span></li>
-            </ul>
-          </div>
         </div>
-        <div class="pill-banner">不是模型变贵，是每个岗位背后的 Agent 数量暴涨 100 倍</div>
+        <div class="pill-banner">单人变“虚拟部门”：Agent 数量与运行时长百倍膨胀，直接撑爆存储、算力与电力</div>
       </div>
     </section>
 
-    <!-- Slide 7: Bear vs Bull (First-Half Climax) -->
-    <section class="slide" data-note="把前面两页合在一起，就是利奥波德画出的全球财富大迁移生死线：凡是能被智能复制的——芯片设计、软件代码、品牌、专利——全部看空；凡是受物理规律卡脖子、被几百个 Agent 并发推理撑爆的——存储产能、电力、算力租金、干活的机器人——全部看多。核心就一句：押注 AI 绕不过去的瓶颈。上半场讲完，下面彻底切回我们自己。">
-      <div class="chapter-tag">06 · 未来预测 · 生死分界线</div>
+    <!-- Slide 8: Letter 5 Future Deduction Chains (2027-2030) -->
+    <section class="slide" data-has-steps="true" data-note="用和刚才完全相同的上游推演方法，Leopold 把视线推向 2027 到 2030 年，在 Letter 5 里画出四条面向未来的核心押注：1）前沿实验室：两年前市场认为模型会变成廉价商品、实验室都在烧钱，但 RSI 让头部差距越拉越大，前沿实验室不是苦哈哈的航空公司，而是像航空发动机一样的高毛利寡头，Anthropic 已经高度盈利；2）现货算力：1 张 H100 功耗约 1 千瓦、算力接近人脑，过去做对话每小时只赚 1–2 美元，变成虚拟实习生涨到 5–10 美元，进入虚拟部门与 RSI 时代将冲向每小时上百美元；3）具身机器人：机器人本质是软件问题不是硬件问题，现有硬件已够用，通用大模型正在降维打击专用机器人模型，迎来 ChatGPT 时刻，走向数十亿台实体扩张；4）长期估值尺：超级智能（ASI）会让大多数公司的员工技能、代码 IP 和管理过时，传统 15 年估值直接被截断，全球约 500 万亿美元财富将被摧毁并重构，真正能拿的只有 3–5 年窗口期内靠真实现金流回本的硬瓶颈。下一页我们先拆解这 500 万亿全球财富重构里最直观的一块——美国企业市值结构，看看开场说“标普 400 多家归零”到底是怎么算出来的。">
+      <div class="chapter-tag">07 · Letter 5 未来四条推演链（2027–2030）</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">同一套方法推演未来：2027–2030 四大押注</h2>
+        <div class="chain-list" data-reveal="true">
+          <div class="chain-row">
+            <div class="chain-badge">前沿实验室</div>
+            <div class="chain-flow">
+              <span class="chain-node">RSI 自我迭代</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">头部差距越拉越大</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">模型不会变廉价商品</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">高毛利寡头</div>
+              <div class="chain-res-sub">像航空发动机 · Anthropic 已高盈利</div>
+            </div>
+          </div>
+          <div class="chain-row">
+            <div class="chain-badge">现货算力</div>
+            <div class="chain-flow">
+              <span class="chain-node">1 卡 H100 ≈ 1 个人脑</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">实习生进化到虚拟部门</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">单卡产出暴涨</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">$1–2 → $100+/时</div>
+              <div class="chain-res-sub">单卡时薪暴涨 · 现货算力成硬通货</div>
+            </div>
+          </div>
+          <div class="chain-row">
+            <div class="chain-badge">具身机器人</div>
+            <div class="chain-flow">
+              <span class="chain-node">硬件够用、卡点在脑子</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">通用模型降维打击</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">迎来 ChatGPT 时刻</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">冲向数十亿台</div>
+              <div class="chain-res-sub">从数字走向物理扩张</div>
+            </div>
+          </div>
+          <div class="chain-row">
+            <div class="chain-badge">长期估值尺</div>
+            <div class="chain-flow">
+              <span class="chain-node">超级智能（ASI）让旧技能过时</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">传统 15 年估值被截断</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-node">只认窗口期现金流</span>
+            </div>
+            <div class="chain-result">
+              <div class="chain-res-main">~$500T 重构</div>
+              <div class="chain-res-sub">只买 3–5 年回本硬瓶颈</div>
+            </div>
+          </div>
+        </div>
+        <div class="pill-banner">同一套上游推演：2027–2030 押注 RSI、算力租金、机器人与短期回本硬约束</div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Bear vs Bull (First-Half Climax) -->
+    <!-- Slide 9 (new in v5): Why 400+ S&P companies are at risk — Fig 56 -->
+    <section class="slide" data-note="开场那句“标普 400 多家公司价值趋近于零”，到这里可以解释了。看原文 Figure 56：美国非金融企业总市值约 77 万亿美元，其中土地、厂房、设备这些实物只占 28 万亿，账面上的 IP 占 5 万亿，剩下高达 44 万亿、也就是 57%，根本不在资产负债表上。这 44 万亿是什么？是优秀员工、组织管理、品牌和客户惯性的折现，本质上是“人类稀缺”的溢价。ASI 一旦全面超过人类，这部分的重置成本就会塌陷：微软的软件切换成本被 Agent 抹平，苹果的 App Store 税被 Agent 绕开，礼来的专利药被 AI 极速研发的更好更便宜的药淘汰。这也是传统 15 年 DCF 估值被截断的原因。拿这张图看任何一家公司，包括你想买的股票、你想加入的公司、我们自己，只问一个问题：它的价值有多少在那 57% 里，有多少在 AI 绕不过去的硬约束里？下半场我们会拿这个问题问金蝶和发票云。">
+      <div class="chapter-tag">08 · 为什么 400+ 家会归零（原图 Fig 56）</div>
+      <div class="slide-inner" style="gap: 22px;">
+        <h2 class="slide-title">57% 的市值（$44T）建立在“人类稀缺”上</h2>
+        <div class="fig-aside">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig56-us-corp-value.png" alt="Figure 56: What US Companies Are Worth ($77T)">
+            <span class="fig-badge">原图 Fig.56 · 点击放大</span>
+          </div>
+          <div class="kp-stack">
+            <div class="kp-item kp-blue">
+              <div class="kp-title">$77T = 实物 $28T + 账面 IP $5T + <span class="c-red">表外 $44T</span></div>
+              <div class="kp-desc">表外部分是员工、组织、品牌与客户惯性的折现</div>
+            </div>
+            <div class="kp-item kp-red">
+              <div class="kp-title">ASI 压低“人类稀缺”的重置成本</div>
+              <div class="kp-desc">Agent 抹平软件切换成本、绕过 App Store 税；AI 新药绕过旧专利</div>
+            </div>
+            <div class="kp-item kp-gold">
+              <div class="kp-title">一个可复用的提问</div>
+              <div class="kp-desc">这家公司的价值，多少在那 57% 里，多少在 AI 绕不过去的硬约束里？</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-note="把前面几页合在一起，就是利奥波德画出的全球财富大迁移生死线：凡是能被智能复制的——软件代码、芯片设计（OpenAI 已用 AI 把芯片设计到流片的周期从一年半砍到 9 个月）、品牌、专利——全部看空；凡是受物理规律卡脖子、被几百个 Agent 并发推理撑爆的——存储产能、电力、算力租金、干活的机器人——全部看多。核心就一句：押注 AI 绕不过去的瓶颈。接下来两页先讲这对你个人的钱意味着什么，以及这一路他是怎么想问题的，然后进入下半场。">
+      <div class="chapter-tag">09 · 未来预测 · 生死分界线</div>
       <div class="slide-inner">
         <h2 class="slide-title">全球财富大迁移：谁被复制，谁卡脖子</h2>
         <div class="two-col">
           <div class="card card-red">
             <div class="card-header c-red">能被智能复制 → 看空</div>
             <ul class="big-list">
-              <li>芯片设计</li>
               <li>软件代码</li>
+              <li>芯片设计</li>
               <li>品牌</li>
               <li>专利</li>
             </ul>
@@ -871,75 +1320,219 @@
       </div>
     </section>
 
-    <!-- Slide 8: Second Half Begins — Our Company's Moat -->
-    <section class="slide" data-note="现在彻底切回金蝶发票云。把这把尺子套到我们自己身上，大家反而应该踏实。如果我们只卖国内标品开票界面、卖私有化定制人天、靠人肉盯运维，那确实在看空象限。但金蝶发票云真正值钱的，恰恰不是代码，而是软件世界里的‘类物理约束’：1）各国政府和税局颁发的官方牌照与通道（Peppol、新加坡IRSP、法/阿/英/澳、国内乐企）；2）大客户花的钱买的是99.95% SLA、零税务罚款、出了事有人背锅；3）全球多区域数据节点与属地运营。记住一句话：税局不认 AI，只认持牌法人；税务稽查不能让大模型出庭。">
-      <div class="chapter-tag">07 · 回到金蝶发票云</div>
+    <!-- Slide 11 (new in v5): Investment takeaways — Fig 59 -->
+    <section class="slide" data-note="这页讲给大家自己的钱包，先声明：这是我读信的理解，不构成任何投资建议。四点启示。第一，序列押注：看原文 Figure 59，他不是买入一只股票拿着不动，而是沿着瓶颈轮动——2023 押英伟达，2024 押电力（西门子能源），2025 押存储（SK 海力士），2026 押前沿实验室。瓶颈会转移，昨天的正确答案明天可能就是拥挤交易，所以结论有保质期。第二，别把“过渡期赢家”当长期资产：今天很多吃红利的芯片设计和软件赢家，在超级智能到来时会失去终值。判断一个资产，看它能不能在 3 到 5 年窗口期内用真实现金流把本金赚回来，而不是看 15 年后的故事。第三，方向对也会被杠杆打穿：他自己的基金 2026 年 7 月因为杠杆回撤了 67%。普通人最该学的反而是这一条——看对方向，用不会让你出局的仓位去拿。第四，最大的反面风险不是技术，是安全与政治限速：开源模型逼近前沿后网络攻击激增，他估计有约 10% 的概率被全面叫停。市场在 2026 年下半年已经把 AI 赢家对输家组合打掉 60%，按“彻底熄火”定价了，所以他认为赔率不对称。">
+      <div class="chapter-tag">10 · 对你自己的钱：投资启示（原图 Fig 59）</div>
+      <div class="slide-inner" style="gap: 20px;">
+        <h2 class="slide-title">沿着瓶颈轮动，用不会出局的仓位拿住方向</h2>
+        <div class="fig-aside">
+          <div class="fig-card" onclick="openLightbox(this)">
+            <img src="assets/letter5/fig59-sequence-of-bets.png" alt="Figure 59: The Sequence of Bets So Far">
+            <span class="fig-badge">原图 Fig.59 · 2023–2026 序列押注</span>
+          </div>
+          <div class="kp-stack" style="gap: 11px;">
+            <div class="kp-item kp-gold">
+              <div class="kp-title">序列押注：瓶颈会转移，结论有保质期</div>
+              <div class="kp-desc">23 英伟达 → 24 电力 → 25 存储 → 26 前沿实验室 → 下一棒现货算力、机器人</div>
+            </div>
+            <div class="kp-item kp-red">
+              <div class="kp-title">别把“过渡期赢家”当长期资产</div>
+              <div class="kp-desc">很多今天吃红利的芯片/软件公司会被 ASI 截断终值：只认 3–5 年能靠现金流回本的硬瓶颈</div>
+            </div>
+            <div class="kp-item kp-blue">
+              <div class="kp-title">方向对也会被杠杆打穿</div>
+              <div class="kp-desc">他自己 2026.07 回撤 67%：看对方向，用不会出局的仓位去拿</div>
+            </div>
+            <div class="kp-item kp-green">
+              <div class="kp-title">唯一真风险：安全与政治限速</div>
+              <div class="kp-desc">网络攻击激增，约 10% 全面叫停概率；AI 板块已大跌 60%，市场按“熄火”定价</div>
+            </div>
+          </div>
+        </div>
+        <div class="disclaimer">以上为对原信的个人解读，不构成投资建议</div>
+      </div>
+    </section>
+
+    <!-- Slide 12 (new in v5): How a top mind reasons -->
+    <section class="slide" data-has-steps="true" data-note="上半场的结论会过时，但这套想问题的方式不会。回头看这一路，他反复用了六个动作。第一，从上游技术拐点往下推，不在下游数出货量：存储那条链是从“o1 验证了 RL 与长任务”推出来的，不是看海力士财报。第二，先看短板再下结论：代码快 45 倍，扣掉实验算力和判断力之后按 3 倍算。第三，给区间不给单点：2027 是 2 到 6 年进度、中位数 3 年，而不是“AI 一年顶十年”。第四，主动找证伪：他自己写出唯一能挡住 RSI 的是安全限速，还给了 10% 的概率。第五，结论有保质期：沿着瓶颈轮动，不爱上自己的仓位。第六，非共识要靠数据扛住：海力士 CEO 自己都不信、卖方在做空的时候，他是靠算账加仓的。每一条右边是我们日常工作里对应的用法：排查线上问题、做技术选型、评估一个需求、判断一个客户。下半场我就用这六个动作审视我们自己。">
+      <div class="chapter-tag">11 · 比结论更值钱的：顶级头脑怎么推演</div>
+      <div class="slide-inner" style="gap: 20px;">
+        <h2 class="slide-title">结论会过时，这六个推演动作不会</h2>
+        <div class="chain-list" data-reveal="true" style="gap: 11px;">
+          <div class="chain-row" style="grid-template-columns: 190px 1fr 300px; padding: 12px 22px;">
+            <div class="chain-badge">① 从上游推</div>
+            <div class="chain-flow"><span class="chain-node">从技术拐点推瓶颈，不在下游数出货量</span></div>
+            <div class="chain-result"><div class="chain-res-sub" style="font-size: 15px; color: #e2e8f0;">需求：先问底层约束变了什么</div></div>
+          </div>
+          <div class="chain-row" style="grid-template-columns: 190px 1fr 300px; padding: 12px 22px;">
+            <div class="chain-badge">② 先看短板</div>
+            <div class="chain-flow"><span class="chain-node">代码快 45×，扣掉算力与判断力后按 3× 算</span></div>
+            <div class="chain-result"><div class="chain-res-sub" style="font-size: 15px; color: #e2e8f0;">提效：先找没被加速的那一环</div></div>
+          </div>
+          <div class="chain-row" style="grid-template-columns: 190px 1fr 300px; padding: 12px 22px;">
+            <div class="chain-badge">③ 给区间</div>
+            <div class="chain-flow"><span class="chain-node">2027 跑出 2–6 年进度，中位数 3 年</span></div>
+            <div class="chain-result"><div class="chain-res-sub" style="font-size: 15px; color: #e2e8f0;">评估：给乐观 / 中位 / 悲观三档</div></div>
+          </div>
+          <div class="chain-row" style="grid-template-columns: 190px 1fr 300px; padding: 12px 22px;">
+            <div class="chain-badge">④ 主动证伪</div>
+            <div class="chain-flow"><span class="chain-node">自己写出唯一能挡住 RSI 的风险，并给出 10% 概率</span></div>
+            <div class="chain-result"><div class="chain-res-sub" style="font-size: 15px; color: #e2e8f0;">排障：先问什么证据能推翻它</div></div>
+          </div>
+          <div class="chain-row" style="grid-template-columns: 190px 1fr 300px; padding: 12px 22px;">
+            <div class="chain-badge">⑤ 结论有保质期</div>
+            <div class="chain-flow"><span class="chain-node">沿瓶颈轮动，不爱上自己的仓位</span></div>
+            <div class="chain-result"><div class="chain-res-sub" style="font-size: 15px; color: #e2e8f0;">选型：定期复核，不守旧方案</div></div>
+          </div>
+          <div class="chain-row" style="grid-template-columns: 190px 1fr 300px; padding: 12px 22px;">
+            <div class="chain-badge">⑥ 用数据扛非共识</div>
+            <div class="chain-flow"><span class="chain-node">海力士 CEO 不信、卖方做空时，算完账反而加仓</span></div>
+            <div class="chain-result"><div class="chain-res-sub" style="font-size: 15px; color: #e2e8f0;">拍板：带着数字去争论</div></div>
+          </div>
+        </div>
+        <div class="pill-banner">下半场，用同一套动作审视金蝶、发票云和我们自己</div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Breaking the Safety Illusions -->
+    <section class="slide" data-has-steps="true" data-note="在落回金蝶和发票云之前，必须先戳破传统软件从业者最容易抱有的两个“安全错觉”——大家常觉得“我们懂垂直行业”“客户流程太复杂，大模型搞不定”。Leopold 在信里给出了非常锋利的因果链：这两道墙现在之所以挡得住，是因为当前模型能力还是“锯齿状（jagged）”的、实验室人类研究员稀缺顾不上细分行业，且接老系统需要人肉写大量胶水代码。但 RSI 跑起来后，两道墙都会被正面打穿：第一，前沿实验室会长出“自动化 AI 研究员大军”，逐个扫平垂直行业，通用能力抹平短板（就像通用大模型零微调就能反超专用机器人模型），所以靠垂类小模型或套壳应用当护城河守不住；第二，面对企业复杂流程和老系统，RSI 催生的 Agent 不仅会“自集成”——自己读老系统写适配与迁移代码，还会直接进驻企业瞬间吞掉全部数字化历史，并「并行访谈公司里的每一个员工」，把人脑子里的隐性知识（tacit knowledge）全部吸出来。看清这一点，才能明白为什么凡是信息、代码、流程层面的壁垒都会被击穿，只有物理与制度硬约束绕不过去。">
+      <div class="chapter-tag">12 · 打破从业者的“安全错觉”</div>
       <div class="slide-inner">
-        <h2 class="slide-title">我们公司最值钱的，不是代码，是“类物理约束”</h2>
+        <h2 class="slide-title">为什么你以为安全的两道墙，RSI 都会打穿？</h2>
+        <div class="illusion-list" data-reveal="true">
+          <div class="illusion-row step-item">
+            <div class="illusion-side">
+              <div class="illusion-tag c-red">错觉 01 · 现在为什么挡得住</div>
+              <div class="illusion-title">垂直领域知识 &amp; 垂类小模型</div>
+              <div class="illusion-desc">当前模型能力呈“锯齿状”，前沿实验室人类研究员稀缺，顾不上细分行业。</div>
+            </div>
+            <div class="illusion-mid">
+              →
+              <span>RSI 击穿</span>
+            </div>
+            <div class="illusion-side">
+              <div class="illusion-tag c-green">RSI 怎么打穿</div>
+              <div class="illusion-title">自动化 AI 研究员大军 + 通用能力抹平短板</div>
+              <div class="illusion-desc">实验室派出 AI 研究员军团逐个扫平垂直行业，通用模型读文档调工具直接反超专用模型（如通用大模型零微调反超专用机器人模型）。</div>
+            </div>
+          </div>
+          <div class="illusion-row step-item">
+            <div class="illusion-side">
+              <div class="illusion-tag c-red">错觉 02 · 现在为什么挡得住</div>
+              <div class="illusion-title">企业复杂流程 · 老系统集成 · 隐性知识</div>
+              <div class="illusion-desc">老系统接起来靠人肉写胶水代码，大量业务潜规则没写进文档。</div>
+            </div>
+            <div class="illusion-mid">
+              →
+              <span>RSI 击穿</span>
+            </div>
+            <div class="illusion-side">
+              <div class="illusion-tag c-green">RSI 怎么打穿</div>
+              <div class="illusion-title">自集成写迁移代码 + 并行访谈全员吸干隐性知识</div>
+              <div class="illusion-desc">Agent 自己研究老系统完成适配迁移，瞬间吞掉全部数字历史并并行访谈每位员工，把人脑里的隐性知识全部抽出来。</div>
+            </div>
+          </div>
+        </div>
+        <div class="pill-banner">凡是“信息、代码、流程”层面的壁垒都会被击穿 —— 只有物理与制度硬约束绕不过去</div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Verdict on ERP (Kingdee / SAP) -->
+    <section class="slide" data-note="把这把尺子先套到金蝶、SAP 这类 ERP 厂商身上。按 Leopold 的逻辑，ERP 过去最深的三大护城河——代码沉淀、高昂的实施迁移成本、按人头卖 License——都会失效。但 ERP 和普通 SaaS 不同，它不会轻易归零：企业绝不能容忍总账借贷不平、税务申报出错，审计和监管认的是确定性账套与法定责任主体。所以 ERP 真正的风险不是消失，而是被“降维”——交互层和流程层被 Agent 架空，退化成底层的无头数据库和合规账套，按人头收费模式崩塌。对金蝶而言，信创替代和本土财税生态给了 3 到 5 年缓冲垫，但同样逃不开从卖人头软件转向卖 Agent 交付结果的生死局。">
+      <div class="chapter-tag">13 · 落到 ERP（金蝶 / SAP）：最终判断</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">ERP 不会归零，但会被严重“降维”</h2>
+        <div class="two-col">
+          <div class="card card-red">
+            <div class="card-header c-red">正在失效与被抽干</div>
+            <ul class="med-list">
+              <li>代码与迁移壁垒失效<span class="sub-note">AI 重写与系统迁移成本趋近于零</span></li>
+              <li>交互层被架空（无头化）<span class="sub-note">员工不再点 ERP，Agent 调 API 退化为无头数据库</span></li>
+              <li>按人头收费模式崩塌<span class="sub-note">财务 / 运营岗位缩减，License 席位与估值承压</span></li>
+            </ul>
+          </div>
+          <div class="card card-green">
+            <div class="card-header c-green">死不掉的底盘与缓冲</div>
+            <ul class="med-list">
+              <li>确定性账套（System of Record）<span class="sub-note">总账与税务零容错，不能靠概率模型</span></li>
+              <li>审计与法定背书<span class="sub-note">上市公司审计与监管认合规责任主体</span></li>
+              <li>金蝶本土缓冲垫<span class="sub-note">信创替代 + 本土财税生态，换取 3–5 年转型窗口</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pill-banner">最终判断：从卖“人头软件”退守为“合规账套底座”，不转 Agent 交付就会被抽干价值</div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Our Niche — Kingdee Invoice Cloud Verdict -->
+    <section class="slide" data-note="再切回我们自己的细分领域——金蝶发票云。把这把尺子套到自己身上，反而更清晰。三件事必须主动放弃幻想：国内标品开票 UI 和私有化人天二开、人肉排障运维，以及把“训练垂类小模型”当长期护城河——小模型在 OCR、票面分类这类高频确定性场景可以当降本工具，但领域知识必须沉淀为规则、数据集与评测尺子，不能锁死在小模型权重里，否则下一代通用基座直接抹平。真正绕不过去的硬底盘是三块“类物理约束”：多国官方牌照与税局通道、99.95% SLA 与合规责任兜底（税局不认 AI，只认持牌法人；税务稽查不能让大模型出庭），以及客户内网/ERP 卡位形成的持牌管道。最终判断：不与通用模型拼底座，做 AI 时代财税合规的持牌通道与责任兜底。用 Fig 56 那个问题问自己：我们的价值里，实施经验、客户惯性属于那 57% 的“人类稀缺”溢价，会被压缩；牌照、税局通道和法定责任不在其中。再看反面风险：如果 AI 因为安全问题被强监管甚至限速，持牌通道和合规兜底只会更值钱。所以无论 Leopold 判断对还是错，这块底盘都站得住。">
+      <div class="chapter-tag">14 · 细分领域：金蝶发票云的最终判断</div>
+      <div class="slide-inner">
+        <h2 class="slide-title">我们最值钱的不是代码或小模型，是“类物理约束”</h2>
         <div class="two-col">
           <div class="card card-red">
             <div class="card-header c-red">正在贬值（主动放弃幻想）</div>
             <ul class="med-list">
-              <li>国内标品开票 UI<span class="sub-note">金四开放 + 巨头入场</span></li>
-              <li>私有化“人天二开”<span class="sub-note">代码边际成本趋近于零</span></li>
+              <li>国内标品开票 UI 与人天二开<span class="sub-note">金四开放 + 代码边际成本趋近于零</span></li>
               <li>人肉排障与手工运维<span class="sub-note">效率被 Agent 碾压</span></li>
+              <li>把“训垂类小模型”当护城河<span class="sub-note">仅作高频降本工具，知识沉淀为规则 / 数据 / 评测</span></li>
             </ul>
           </div>
           <div class="card card-green">
-            <div class="card-header c-green">真正护城河（AI 绕不过去）</div>
+            <div class="card-header c-green">真正护城河（最终站位）</div>
             <ul class="med-list">
               <li>多国官方牌照与税局通道<span class="sub-note">Peppol · IRSP · 法/阿/英/澳 · 乐企</span></li>
-              <li>合规责任与 99.95% SLA 兜底<span class="sub-note">美的 / 大疆 / 海信为“零事故”买单</span></li>
-              <li>全球数据节点与属地运营<span class="sub-note">2026–2030 全球强制合规刚需</span></li>
+              <li>合规责任与 99.95% SLA 兜底<span class="sub-note">税局只认持牌法人，稽查不能让大模型出庭</span></li>
+              <li>内网 / ERP 卡位与持牌管道<span class="sub-note">把最强通用模型接进企业财税流的必经入口</span></li>
             </ul>
           </div>
         </div>
-        <div class="pill-banner">税局不认 AI，只认持牌法人；税务稽查不能让大模型出庭</div>
+        <div class="pill-banner">最终判断：不与通用模型拼底座，做 AI 时代财税合规的“持牌通道与责任兜底”</div>
       </div>
     </section>
 
-    <!-- Slide 9: What Our Department Builds — Agent Platform Only -->
-    <section class="slide" data-note="那怎么守住并放大公司这三块硬底盘？靠传统堆人头根本扛不住全球 40 多个国家的合规，光靠大模型也上不了 99.95% SLA 的生产环境。我们部门建的 Agent 平台，专干把多 Agent 变成零事故生产力的三件硬事：第一，多模型弹性沙箱底座，microVM 硬件隔离、模型解耦，基座模型越卷我们越省钱越强；第二，持牌合规 MCP 网关，权限管控加全链路回放，让所有外部企业财务 Agent 绕不开我们的持牌税局通道；第三，私有专业数据集加评测门禁，从工单、人工改配、税局报错里顺手沉淀大模型再聪明也推不出来的私有事实与裁决口径，当下直接驱动评测门禁与 RAG，未来进可攻退可守。">
-      <div class="chapter-tag">08 · 我们部门做什么</div>
+    <!-- Slide 13: What Our Department Builds — Aligned with RSI & HPMA -->
+    <section class="slide" data-note="那我们部门的 Agent 平台怎么真正顺应 RSI 和 HPMA，而不是造一个明年就被基座模型淘汰的旧平台？这里有三个非常清醒的取舍：第一，落地 HPMA 要「轻编排、重底座」——FY27 规划里 POD 90% Agent + 10% 人、打通服务到研发到发版的 LOOP 闭环方向完全对，但千万别花半年写死重型工作流，因为编排本身很快会被前沿模型吞掉；平台真正要建死的是 microVM 硬件隔离沙箱、模型解耦和确定性审批门禁，让模型越强我们越省钱越快。第二，补上向外的生态卡位——软件“无头化”后，客户企业的财务 Agent 不再点开页面，而是直接调接口，所以我们必须把公司的多国牌照和税局通道封装成权限可控、全链路审计回放的「持牌合规 MCP 网关」，让外部 Agent 绕不开我们。第三，对知识与数据集做减法——不要重仓去建“垂类小模型训练平台”或靠人维护静态大知识库，而是从工单、人工改配、税局报错里顺手沉淀机器可读的权威规则与 Golden 评测门禁，守住 99.95% SLA 底线，基座模型随便换代我们都能直接吃红利。">
+      <div class="chapter-tag">15 · 我们部门做什么</div>
       <div class="slide-inner">
-        <h2 class="slide-title">把多 Agent 跑进 99.95% SLA 生产环境</h2>
+        <h2 class="slide-title">顺应 RSI + HPMA：造“模型越强越升值”的平台</h2>
         <div class="three-col">
           <div class="card card-green pillar-card">
-            <div class="pillar-tag">01 · 运行底座</div>
-            <div class="pillar-title">多模型弹性沙箱</div>
+            <div class="pillar-tag">01 · 落地 HPMA</div>
+            <div class="pillar-title">弹性沙箱 + LOOP 闭环</div>
             <div class="pillar-line"></div>
-            <div class="pillar-main">microVM 硬件隔离<br>框架与模型解耦</div>
-            <div class="pillar-sub">基座模型越卷<br>我们越省钱、越强</div>
+            <div class="pillar-main">POD 90% Agent + 10% 人<br>microVM 隔离 · 服务→发版闭环</div>
+            <div class="pillar-sub">轻编排、重底座与门禁<br>基座越卷，我们越省钱越快</div>
           </div>
           <div class="card card-green pillar-card">
             <div class="pillar-tag">02 · 生态卡位</div>
             <div class="pillar-title">持牌合规 MCP 网关</div>
             <div class="pillar-line"></div>
-            <div class="pillar-main">权限管控 · 边界隔离<br>全链路追踪回放</div>
-            <div class="pillar-sub">让所有外部财务 Agent<br>绕不开我们的持牌通道</div>
+            <div class="pillar-main">权限管控 · 边界隔离<br>全链路审计追踪回放</div>
+            <div class="pillar-sub">顺应软件“无头化”趋势<br>外部财务 Agent 绕不开的持牌通道</div>
           </div>
           <div class="card card-green pillar-card">
             <div class="pillar-tag">03 · 质量尺子</div>
-            <div class="pillar-title">私有数据集 + 评测门禁</div>
+            <div class="pillar-title">权威事实 + 评测门禁</div>
             <div class="pillar-line"></div>
-            <div class="pillar-main">工单 / 改配 / 税局报错<br>顺手沉淀私有裁决事实</div>
-            <div class="pillar-sub">当下驱动评测与 RAG<br>未来进可攻、退可守</div>
+            <div class="pillar-main">工单 / 改配 / 税局报错<br>沉淀权威规则与 Golden 评测</div>
+            <div class="pillar-sub">不重仓训小模型与静态知识库<br>99.95% SLA 门禁 · 随时换代基座</div>
           </div>
         </div>
-        <div class="pill-banner">用 Agent 平台做杠杆：88 人团队撬动全球 40+ 国合规</div>
+        <div class="pill-banner">用 HPMA 闭环 + 持牌网关 + 评测门禁：88 人团队撬动全球 40+ 国合规</div>
       </div>
     </section>
 
-    <!-- Slide 10: How YOU Appreciate in Value -->
-    <section class="slide" data-note="最后讲大家最关心的：在这个大形势下，待在我们部门干这件事，对你个人怎么升值？记住三条：第一，纯写 CRUD、人肉盯告警、只做 Demo 套壳的技能正在快速贬值，我们要主动甩掉它；第二，在这里你能拿到市面上极度稀缺的履历——不是玩具 AI，而是把隐性业务规则沉淀成高质量专业数据集和评测尺子，把 Agent 塞进 99.95% SLA、零容错强合规生产环境的实战 AgentOps 工程能力；第三，你在造平台、定门禁、建专业数据集，站在‘模型越强、底座杠杆越大’的顺风侧，而不是被模型替代的对立面。">
-      <div class="chapter-tag">09 · 对你个人的意义</div>
+    <!-- Slide 14: How YOU Appreciate in Value -->
+    <section class="slide" data-note="最后讲大家最关心的：在这个大形势下，待在我们部门干这件事，对你个人怎么升值？记住三条：第一，纯写 CRUD、人肉盯告警、只做 Demo 套壳的技能正在快速贬值，我们要主动甩掉它——Anthropic 人均代码量已经是 45 倍，拼手速毫无胜算。还记得 RSI 那页吗：代码快 45 倍，整体研发只快 3 倍，AI 替代不了的那块短板就是研究品味，也就是人的判断力。在 HPMA 时代，定方向、设门禁、拍板的人就是那个瓶颈，瓶颈才值钱；第二，在这里你能拿到市面上极度稀缺的履历——不是玩具 AI，而是把隐性业务规则沉淀成高质量专业数据集和评测尺子，把 Agent 塞进 99.95% SLA、零容错强合规生产环境的实战 AgentOps 工程能力；第三，你在造平台、定门禁、建专业数据集，站在‘模型越强、底座杠杆越大’的顺风侧，而不是被模型替代的对立面。">
+      <div class="chapter-tag">16 · 对你个人的意义</div>
       <div class="slide-inner">
         <h2 class="slide-title">干这件事，你个人怎么持续升值？</h2>
         <div class="two-col">
           <div class="card card-red">
             <div class="card-header c-red">正在贬值的个人标签</div>
             <ul class="med-list">
-              <li>纯写业务 CRUD<span class="sub-note">AI 产出 45×，拼手速毫无胜算</span></li>
+              <li>纯写业务 CRUD<span class="sub-note">Anthropic 实验室人均代码已 45×，拼手速毫无胜算</span></li>
               <li>人肉救火与手工测试<span class="sub-note">第一批被自动化吞噬</span></li>
               <li>只做玩具 Demo / 套壳<span class="sub-note">没有生产隔离与门禁，进不了大企业</span></li>
             </ul>
@@ -947,7 +1540,7 @@
           <div class="card card-green">
             <div class="card-header c-green">在这里攒下的稀缺筹码</div>
             <ul class="med-list">
-              <li>驾驭 Agent 军团的指挥官<span class="sub-note">沉淀领域裁决标准与高质量数据集 · 掌控算力杠杆</span></li>
+              <li>驾驭 Agent 军团的指挥官<span class="sub-note">判断力是 AI 替代不了的短板（45× → 3×）· 沉淀裁决标准与数据集</span></li>
               <li>强合规生产级 AgentOps 履历<span class="sub-note">99.95% SLA · 沙箱 / 网关 / 评测门禁实战</span></li>
               <li>站在模型进化的顺风侧<span class="sub-note">底座与评测能力可跨行业复用，模型越强你越贵</span></li>
             </ul>
@@ -957,7 +1550,7 @@
       </div>
     </section>
 
-    <!-- Slide 11: Closing -->
+    <!-- Slide 12: Closing -->
     <section class="slide" data-note="最后一句话送给大家：不要再去捍卫正在归零的代码和旧分工。借着公司持牌合规的真实底盘，把我们的 Agent 平台、专业数据集和评测门禁做扎实——让我们每个人都成为驾驭 AI 军团、守住生产门禁的稀缺工程师。谢谢大家。">
       <div class="slide-inner" style="gap: 32px;">
         <div class="eyebrow">金蝶发票云 · AGENT 研发工程部</div>
@@ -968,6 +1561,10 @@
 
   </main>
 
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Zoomed Figure">
+  </div>
+
   <!-- Speaker Notes Drawer -->
   <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
     <div class="notes-label">演讲备注 · SPEAKER NOTES（按 N 隐藏）</div>
@@ -977,7 +1574,7 @@
   <!-- Footer Controls -->
   <div class="nav-bar">
     <div class="nav-left">
-      <span class="page-indicator" id="pageIndicator">01 / 11</span>
+      <span class="page-indicator" id="pageIndicator">01 / 18</span>
     </div>
     <div class="nav-right">
       <button class="nav-btn" id="prevBtn">← 上一页</button>
@@ -988,7 +1585,7 @@
   </div>
 
   <div class="progress-track">
-    <div class="progress-fill" id="progressFill" style="width: 9.09%"></div>
+    <div class="progress-fill" id="progressFill" style="width: 5.56%"></div>
   </div>
 
 <script>
@@ -999,13 +1596,80 @@
   const notesText = document.getElementById('notesText');
   const notesBtn = document.getElementById('notesBtn');
   let current = 0;
+  let currentStep = 0;
 
-  function render(index) {
+  function getSteps(slide) {
+    return Array.from(slide.querySelectorAll('[data-reveal] > .step-item, .chain-list[data-reveal] .chain-row'));
+  }
+
+  function applyStep(slide, step) {
+    const rows = getSteps(slide);
+    if (!rows.length) return;
+    rows.forEach((row, idx) => {
+      row.classList.toggle('step-hidden', idx >= step);
+      row.classList.toggle('step-current', idx === step - 1);
+    });
+    const pill = slide.querySelector('.pill-banner');
+    if (pill) {
+      pill.classList.toggle('step-hidden', step < rows.length);
+    }
+  }
+
+  function render(index, stepOverride) {
     current = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
-    pageIndicator.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    const activeSlide = slides[current];
+    const rows = getSteps(activeSlide);
+    const basePage = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    if (rows.length > 0) {
+      if (stepOverride === 'all') {
+        currentStep = rows.length;
+      } else if (typeof stepOverride === 'number') {
+        currentStep = Math.max(1, Math.min(rows.length, stepOverride));
+      } else {
+        currentStep = 1;
+      }
+      applyStep(activeSlide, currentStep);
+      pageIndicator.textContent = `${basePage} · ${currentStep}/${rows.length}`;
+    } else {
+      currentStep = 0;
+      pageIndicator.textContent = basePage;
+    }
     progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-    notesText.textContent = slides[current].dataset.note || '';
+    notesText.textContent = activeSlide.dataset.note || '';
+  }
+
+  function goNext() {
+    const rows = getSteps(slides[current]);
+    if (rows.length > 0 && currentStep < rows.length) {
+      render(current, currentStep + 1);
+    } else if (current < slides.length - 1) {
+      render(current + 1, 1);
+    }
+  }
+
+  function goPrev() {
+    const rows = getSteps(slides[current]);
+    if (rows.length > 0 && currentStep > 1) {
+      render(current, currentStep - 1);
+    } else if (current > 0) {
+      const prevRows = getSteps(slides[current - 1]);
+      render(current - 1, prevRows.length ? prevRows.length : undefined);
+    }
+  }
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    if (!img) return;
+    lightboxImg.src = img.src;
+    lightbox.classList.add('open');
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
   }
 
   function toggleNotes() {
@@ -1021,18 +1685,25 @@
     }
   }
 
-  document.getElementById('prevBtn').addEventListener('click', () => render(current - 1));
-  document.getElementById('nextBtn').addEventListener('click', () => render(current + 1));
+  document.getElementById('prevBtn').addEventListener('click', goPrev);
+  document.getElementById('nextBtn').addEventListener('click', goNext);
   notesBtn.addEventListener('click', toggleNotes);
   document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
 
   document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        closeLightbox();
+      }
+      return;
+    }
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
       e.preventDefault();
-      render(current + 1);
+      goNext();
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
       e.preventDefault();
-      render(current - 1);
+      goPrev();
     } else if (e.key === 'Home') {
       render(0);
     } else if (e.key === 'End') {
