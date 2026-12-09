@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automate Anything with Grok Bot — 用 Grok Bot 自动化一切</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --text-en: #94a3b8;
+      --heading: #f8fafc;
+      --accent: #38bdf8;
+      --quote-bg: rgba(56, 189, 248, 0.08);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #1e293b;
+        --text-en: #64748b;
+        --heading: #0f172a;
+        --accent: #0284c7;
+        --quote-bg: rgba(2, 132, 199, 0.06);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 13px;
+      color: var(--text-en);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-en);
+      padding: 4px 10px;
+      font-size: 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+    h1 {
+      color: var(--heading);
+      font-size: 2rem;
+      line-height: 1.3;
+      margin: 0 0 8px;
+    }
+    .subtitle-zh {
+      color: var(--heading);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--text-en);
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .meta a { color: var(--accent); text-decoration: none; }
+    .meta a:hover { text-decoration: underline; }
+    h2 {
+      color: var(--heading);
+      font-size: 1.45rem;
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 .zh { display: block; font-size: 1.15rem; color: var(--accent); margin-top: 2px; font-weight: 600; }
+    h3 {
+      color: var(--heading);
+      font-size: 1.15rem;
+      margin: 28px 0 12px;
+    }
+    .block { margin-bottom: 20px; }
+    .en { color: var(--text-en); margin: 0 0 6px; font-size: 0.96rem; }
+    .zh { color: var(--text); margin: 0; }
+    blockquote {
+      margin: 20px 0;
+      padding: 14px 18px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+    blockquote .en { color: var(--text-en); margin-bottom: 8px; }
+    blockquote .zh { color: var(--text); }
+    ul {
+      padding-left: 20px;
+      margin: 14px 0 20px;
+    }
+    li { margin-bottom: 10px; }
+    li .en { margin-bottom: 2px; }
+    figure {
+      margin: 26px 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-en);
+    }
+    .card-link {
+      display: block;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 24px 0;
+      transition: border-color 0.15s;
+    }
+    .card-link:hover { border-color: var(--accent); }
+    .card-link img { width: 100%; display: block; }
+    .card-link .card-body { padding: 14px 18px; }
+    .card-link .card-title { color: var(--heading); font-weight: 600; font-size: 1rem; }
+    .card-link .card-url { color: var(--accent); font-size: 13px; margin-top: 4px; word-break: break-all; }
+
+    /* Mode toggles */
+    body[data-mode="zh"] .en { display: none; }
+    body[data-mode="en"] .zh { display: none; }
+    body[data-mode="en"] .en { color: var(--text); font-size: 1rem; }
+    body[data-mode="zh"] .subtitle-zh { font-size: 1.8rem; }
+  </style>
+</head>
+<body data-mode="bilingual">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">lauren (@poteto) · 2026-11-19</div>
+      <div class="mode-switch" role="group" aria-label="Language mode">
+        <button data-set-mode="bilingual" class="active">双语对照</button>
+        <button data-set-mode="zh">仅中文</button>
+        <button data-set-mode="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <h1 class="en">Automate Anything with Grok Bot</h1>
+    <div class="subtitle-zh zh">用 Grok Bot 自动化一切</div>
+
+    <div class="meta">
+      作者：lauren (<a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto</a>) · 发布于 2026-11-19 ·
+      <a href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener">查看 X 原文</a>
+    </div>
+
+    <figure>
+      <img src="images/01-cover.jpg" alt="Automate Anything with Grok Bot Cover">
+    </figure>
+
+    <div class="block">
+      <p class="en">Automation can be surprisingly hard to get right, even for people who do it every day. I’d like to share how I approach it, at work and in my personal life, and how Grok Bot can help you take on more ambitious goals.</p>
+      <p class="zh">要把自动化真正做对，其实比想象中难得多——哪怕是对每天都在搞自动化的人来说也是如此。我想分享一下自己在工作和日常生活中推进自动化的方法，以及 Grok Bot 如何帮你拿下更具挑战性的目标。</p>
+    </div>
+
+    <h2>
+      <span class="en">A way of thinking</span>
+      <span class="zh">一种思维方式</span>
+    </h2>
+
+    <div class="block">
+      <p class="en">Automation is really just a way of thinking that anyone can learn. It's about thinking systematically and logically, breaking things down into small steps while keeping a goal in mind.</p>
+      <p class="zh">自动化本质上只是一种人人都能学会的思维方式：围绕一个明确的目标，以系统化、有逻辑的方式把事情拆解成一个个小步骤。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">There are 2 parts to it: a goal, and a process.</p>
+      <p class="zh">它包含两个核心部分：目标（Goal）和流程（Process）。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">An everyday example of this is baking an apple pie (the goal). You follow a recipe or process which has clearly laid out steps - buying and preparing the right ingredients, assembling the pie and decorating it, baking it, letting it cool, and so on. Or if you're replacing a flat tire (also a goal), you might need to find a way to jack the car up so you can reach the tire, find the tools to remove and replace it with a new one, and then put everything back together again.</p>
+      <p class="zh">举个日常的例子：烤一个苹果派（这就是目标）。你会按食谱或既定流程一步步来——采购并备好原料、制作派皮与馅料并装饰成型、送进烤箱烘烤、出炉放凉等等。再比如给爆胎换备胎（这也是目标）：你得先想办法用千斤顶把车支起来，找出工具卸下旧胎、装上新胎，再把一切复原。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Simply put, the goal is what you want at the end, and the process is how you get there.</p>
+      <p class="zh">简单来说，目标是你最终想要的结果，而流程是你达成结果的路径。</p>
+    </div>
+
+    <figure>
+      <img src="images/02-goal-and-process.jpg" alt="A goal and a process">
+      <figcaption>Goal &amp; Process</figcaption>
+    </figure>
+
+    <div class="block">
+      <p class="en">Automation is the same thing: a goal and a process, but with the addition of something like a machine, like the ones a bakery might use to bake lots of apple pies. Or code, what software engineers used to write by hand to automate stuff that could be done by a computer. It's about breaking things down into steps towards a goal, then automating the process so you don't have to personally do it every time.</p>
+      <p class="zh">自动化也是同样的道理：目标加上流程，只不过多了一个执行载体——可能是机器（就像面包房用来批量烤苹果派的设备），也可能是代码（过去软件工程师需要手写程序来自动化电脑上的工作）。核心都是围绕目标拆解步骤，再把流程自动化，让你不必每次都亲力亲为。</p>
+    </div>
+
+    <h2>
+      <span class="en">Grok Bot is automation for everyone</span>
+      <span class="zh">Grok Bot：人人都可用的自动化</span>
+    </h2>
+
+    <div class="block">
+      <p class="en">Just a year or two ago, automation was limited to those with the technical know-how of how to build or put together machines or write code. With Grok Bot, automating anything that can be done with a computer is now in reach even for people who aren't technical or software engineers! And the really surprising thing is just how much computers can do, even on tasks that you might not think a bot is capable of doing.</p>
+      <p class="zh">就在一两年前，自动化还是少数懂技术、会搭设备或会写代码的人的专利。而现在有了 Grok Bot，哪怕你不是技术人员或软件工程师，也能把任何能在电脑上完成的事情自动化！更让人惊喜的是，电脑能做的事情远超想象——包括许多你原本以为 Bot 根本胜任不了的任务。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">You don’t need to know how to write code to start automating tasks with Grok Bot. You can describe what you want in plain English, then work with your bot to figure out the steps. Bots can write code for you, and use its own computer to do pretty much anything that you can do on your own computer or smartphone.</p>
+      <p class="zh">使用 Grok Bot 无需懂代码。你只需要用大白话描述需求，然后和 Bot 一起理清步骤。Bot 可以替你写代码，还能操作它自己的电脑，几乎完成你在自己电脑或手机上能做的任何事。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">If you're not technical, I want you to suspend your disbelief for a moment. Bots really can do anything that you can do on a computer. It can move its own mouse around and click on things, install or connect to apps and software that you use everyday, browse the internet on its own browser, join meetings and take notes for you, and so much more.</p>
+      <p class="zh">如果你没有技术背景，不妨先抛开怀疑。Bot 真的能做你在电脑上做的一切：移动鼠标点击页面、安装或连接你日常使用的应用与软件、用自己的浏览器上网冲浪、加入会议并替你记笔记，诸如此类，不一而足。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">And because so much of our work and life these days relies on technology, it means that more and more work can be done by a bot instead, freeing you up to focus on other things.</p>
+      <p class="zh">如今我们的工作和生活高度依赖数字工具，这意味着越来越多事务都可以交给 Bot 代劳，把你的精力解放出来去专注更重要的事情。</p>
+    </div>
+
+    <h3>
+      <span class="en">Start with the goal</span>
+      <span class="zh">从目标出发</span>
+    </h3>
+
+    <div class="block">
+      <p class="en">To make this concrete, let's build a new bot together that will automate something for you. Go to Grok Bot, then make a new bot and give it any name you like. If you're struggling to find a name, just call it Potato and ask it to name itself later.</p>
+      <p class="zh">为了更直观，我们一起从头建一个新 Bot 来帮你自动化一件事。打开 Grok Bot，创建一个新 Bot，随便给它起个名字。要是拿不定主意，就先叫它 Potato，待会儿再让它自己起名。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Before we start chatting with the bot: when I think about automation, I always start with thinking about the goal. What are we trying to do here?</p>
+      <p class="zh">在开始和 Bot 对话之前，我做自动化的第一原则永远是先想清楚目标：我们到底想达成什么？</p>
+    </div>
+
+    <div class="block">
+      <p class="en">One mistake I often see is that people confuse the process for the goal. For example, you may already have a well-defined process at work for the tasks that you do. But the goal is not to fill up a form, or to send an email. That's just a step in the process.</p>
+      <p class="zh">我经常看到的一个误区，是把「流程」当成了「目标」。比如你在工作里对某项任务已经有一套很成熟的操作步骤，但「填完某张表」或「发出一封邮件」并不是目标，那只是流程里的一个环节。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Instead, think about the goal at the end: what is this process for, and where does it fit into the business? Does it help increase revenue (eg processing a sale, building new features), or does it reduce costs (eg ordering just the right amount of inventory)? If you're not sure, chat with your manager or colleagues, or even ask Bot to help you figure it out!</p>
+      <p class="zh">相反，要盯着终点的结果来想：这套流程是为了什么？它在业务里扮演什么角色？是为了增收（比如促成一笔交易、开发新功能），还是为了降本（比如精准控制采购库存）？如果不确定，可以找主管或同事聊聊，甚至直接让 Bot 帮你一起梳理清楚！</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Clarifying what the goal is the best place to start because it focuses you and Grok Bot on the end result. You may actually find that bots can figure out how to make the process more efficient too, so it's important not to be too attached to a specific process, since it's a means to an end after all.</p>
+      <p class="zh">把目标定义清楚是最好的起点，因为这能让你和 Grok Bot 始终聚焦在最终结果上。很多时候你会发现 Bot 自己就能找到更高效的做法——所以别太执着于某套固定流程，流程归根结底只是达成目标的手段。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Once you're figured out the goal, start by describing it to the new bot, then ask it to pick a name for itself if you'd rather not call it Potato.</p>
+      <p class="zh">想清楚目标后，先把它描述给你的新 Bot；如果你不想一直叫它 Potato，顺便让它给自己挑个名字。</p>
+    </div>
+
+    <blockquote>
+      <p class="en">"Hi Potato, this is the goal I want you to be responsible for: &lt;goal&gt;. Pick out a name and picture for yourself based on it."</p>
+      <p class="zh">「Hi Potato，这是我希望你负责的目标：&lt;目标&gt;。根据这个目标，给自己挑一个名字和头像吧。」</p>
+    </blockquote>
+
+    <div class="block">
+      <p class="en">Here are some starter goal ideas you can tell your bot:</p>
+      <p class="zh">下面是一些你可以交给 Bot 的入门级目标示例：</p>
+    </div>
+
+    <ul>
+      <li>
+        <div class="en">Save money towards buying a new car, house, college fund for my kids</div>
+        <div class="zh">攒钱用于买新车、买房或孩子的教育基金</div>
+      </li>
+      <li>
+        <div class="en">Schedule new customer bookings for my small business</div>
+        <div class="zh">为我的小店安排新客户的预约日程</div>
+      </li>
+      <li>
+        <div class="en">Improve my customer experience for my small business so they leave me good reviews</div>
+        <div class="zh">提升小店的客户体验，让客户愿意留下好评</div>
+      </li>
+      <li>
+        <div class="en">Hire new employee for my small business</div>
+        <div class="zh">为我的小店招聘新员工</div>
+      </li>
+      <li>
+        <div class="en">Gather feedback for my product so I can make improvements to it</div>
+        <div class="zh">收集产品反馈，帮助我持续改进产品</div>
+      </li>
+      <li>
+        <div class="en">Prepare slides for a weekly meeting</div>
+        <div class="zh">为每周例会准备演示文稿（Slides）</div>
+      </li>
+      <li>
+        <div class="en">Build new features for my product</div>
+        <div class="zh">为我的产品开发新功能</div>
+      </li>
+    </ul>
+
+    <div class="block">
+      <p class="en">If you're not quite sure how to describe your goal, ask Potato to help you! Tell it:</p>
+      <p class="zh">如果你还不太确定该怎么表述目标，直接让 Potato 帮你想！对它说：</p>
+    </div>
+
+    <blockquote>
+      <p class="en">"Hi Potato, I'd like you to be responsible for a goal, but I'm not sure how to best describe it. Can you ask me some questions and interview me until we have a goal that I'm happy with?"</p>
+      <p class="zh">「Hi Potato，我想让你负责一个目标，但我不太确定怎么描述最合适。你能向我提几个问题、访谈我一下，直到我们定出一个让我满意的目标吗？」</p>
+    </blockquote>
+
+    <h2>
+      <span class="en">The process</span>
+      <span class="zh">梳理流程</span>
+    </h2>
+
+    <div class="block">
+      <p class="en">Once you've told it your goal, think about how you would achieve this goal if you were doing it, then ask the bot to see where it can make things more efficient. If you'd rather it do a task exactly following your process, you can tell it that too.</p>
+      <p class="zh">把目标告诉它之后，回想一下如果是你自己来做，你会怎么一步步完成，然后让 Bot 看看哪些地方还能更高效。当然，如果你希望它严格按你的既定流程执行，也可以直接告诉它。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">The best way to give bot this information is to use voice dictation in Grok Bot and speak for a while, brain dump everything it needs to know to do the job, and don't worry about the stream of consciousness or organizing your thoughts first. Tell it:</p>
+      <p class="zh">把这些信息交给 Bot 最好的方式，是直接用 Grok Bot 的语音输入功能开口说上一阵子——把完成这件事需要知道的一切全倒出来，不用担心语序乱或意识流，也不用先整理好结构再说。重点告诉它：</p>
+    </div>
+
+    <ul>
+      <li>
+        <div class="en">The steps you usually take</div>
+        <div class="zh">你平时通常执行的步骤</div>
+      </li>
+      <li>
+        <div class="en">The things you watch out for and pay attention to</div>
+        <div class="zh">过程中你会重点留心和警惕的事项</div>
+      </li>
+      <li>
+        <div class="en">The apps and tools you use to do it</div>
+        <div class="zh">做这件事会用到的应用和工具</div>
+      </li>
+      <li>
+        <div class="en">How you check that the work was done right</div>
+        <div class="zh">你如何验收事情确实做对了</div>
+      </li>
+      <li>
+        <div class="en">Where you get the information you need to do it (eg email, Slack/Teams, a ticket, an app or website)</div>
+        <div class="zh">你从哪里获取所需信息（例如邮件、Slack/Teams、工单系统、某个应用或网页）</div>
+      </li>
+      <li>
+        <div class="en">Where you get feedback on how it went (eg customer feedback/review, feedback from colleagues)</div>
+        <div class="zh">你从哪里获取结果反馈（例如客户评价、同事反馈）</div>
+      </li>
+    </ul>
+
+    <blockquote>
+      <p class="en">"Potato, this is how I usually do this goal myself: &lt;process&gt;<br><br>I want you to think about how you can take this over completely from me. Before you begin, restate what you think my goal and process is in simple English so I can give you feedback and confirm it. I don't want you to start executing on this yet, let's focus on getting the process planned first."</p>
+      <p class="zh">「Potato，这是我自己平时达成这个目标的做法：&lt;流程&gt;<br><br>我希望你想一想如何从我手里完全接管这件事。在开始动手之前，先用简单直白的话复述一遍你理解的我的目标和流程，好让我给你反馈并确认。先别急着执行，我们先把流程规划扎实。」</p>
+    </blockquote>
+
+    <figure>
+      <img src="images/03-plan-process.jpg" alt="Planning the process with Potato">
+      <figcaption>Planning the process with Potato</figcaption>
+    </figure>
+
+    <div class="block">
+      <p class="en">Don't worry about getting it right on the first pass. Review what the bot says and then correct it by giving it more information. Once you've done this a few times, you should have something you're happy with. You can then tell bot to proceed, and to start connecting to the apps and tools it needs to do the job correctly.</p>
+      <p class="zh">别指望第一遍就做到完美。看看 Bot 怎么复述，然后补充更多细节去纠正它。来回磨合几轮后，你就会得到一套满意的方案。接着就可以让 Bot 开始行动，去连接它把活干好所需的各类应用和工具。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">If you're feeling ambitious, you can even ask it to review the process against the goal and see if it can think of a better or more efficient way to do it.</p>
+      <p class="zh">如果你想更进一步，甚至可以让它对照目标重新审视这套流程，看看能不能想出更好、更高效的做法。</p>
+    </div>
+
+    <blockquote>
+      <p class="en">"Review our process against my original goal, and if you see a way to make it better or more efficient, let me know."</p>
+      <p class="zh">「对照我最初的目标审视一下我们的流程，如果你发现有更好或更高效的做法，随时告诉我。」</p>
+    </blockquote>
+
+    <h2>
+      <span class="en">Teach your bot how you think</span>
+      <span class="zh">教 Bot 像你一样思考</span>
+    </h2>
+
+    <div class="block">
+      <p class="en">One thing that's easy to forget when explaining a process is how much you do without really thinking about it. If you're booking customers, you probably know which services take longer, who can do each job, and when to leave extra time between appointments. These decisions might feel obvious to you, but your bot needs that context too. Think about what you're paying attention to when you do the task yourself, and what makes you do something differently.</p>
+      <p class="zh">在向别人解释流程时，最容易遗漏的是那些你自己「不假思索就在做」的隐性判断。比如你平时给客户排预约，你自然知道哪些服务耗时更长、谁能胜任哪项工作、什么时候该在两场预约之间多留缓冲时间。这些决策对你来说顺理成章，但 Bot 同样需要这些上下文。好好想一想：你自己动手时都在留意什么？是什么情况会让你改变常规做法？</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Tell it where you get that information and how you check that the work is done right. For example, if an email and your booking system show different appointment times, which should it trust? A booking also isn't finished just because an email was sent. The appointment needs to be saved correctly and the customer needs a confirmation. If you're still waiting for details, have the bot keep track of that so it can pick things back up later without accidentally creating another booking.</p>
+      <p class="zh">告诉它你从哪里拿这些信息，以及如何验证结果无误。举个例子：如果邮件里的预约时间和预约系统里不一致，应该以哪个为准？另外，发出一封邮件并不代表预约就结束了——预约记录必须正确写入系统，客户也必须收到确认。如果还在等客户补充细节，得让 Bot 记录好当前状态，以便后续接着跟进，而不会误操作又建一条重复预约。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Don't worry about explaining every possible situation upfront. Start with a few real examples, including ones where something went wrong or you had to do something differently. Ask the bot how it would handle them, then give it feedback. You can also ask it to help you figure out what you've forgotten to explain!</p>
+      <p class="zh">不用担心一开始就要把所有边界情况都交代完。先挑几个真实案例——尤其是出过岔子或者需要特殊处理的例子——问问 Bot 它会怎么应对，然后给它反馈。你甚至可以让它反过来帮你挖出那些你漏讲的规则！</p>
+    </div>
+
+    <blockquote>
+      <p class="en">“Potato, help me figure out what I haven't told you about this process yet. Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help. Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this.”</p>
+      <p class="zh">「Potato，帮我查漏补缺，看看关于这个流程还有哪些事我没告诉你。围绕我如何做决策、从哪获取信息、如何验收结果、以及什么时候该向我求助，向我提问。每次只问一个问题，然后带我过几个具体案例，让我在正式自动化之前先给你反馈。」</p>
+    </blockquote>
+
+    <h2>
+      <span class="en">Let your bots improve themselves</span>
+      <span class="zh">让 Bot 自我迭代优化</span>
+    </h2>
+
+    <div class="block">
+      <p class="en">Once your bot is performing the workflow, it's important to give it feedback so it can improve. The best way to do it is to equip your bot with the apps and tools it needs to get that feedback for itself. The way I approach this is to think about what I would do if it was me doing the task and I wanted to self improve.</p>
+      <p class="zh">一旦 Bot 开始跑通工作流，给它提供反馈以持续改进就非常关键。最好的做法，是给 Bot 配齐它自己就能获取反馈的应用和工具。我的思路是：换位思考一下，如果这件事是我自己在做且我想越做越好，我会去看哪些反馈？</p>
+    </div>
+
+    <div class="block">
+      <p class="en">For example, if your bot is managing new customer bookings for you, a way to let it improve itself is by letting it monitor your emails, social media, or Google/Yelp reviews for customer feedback. It can look out for that feedback and then take the initiative to propose improvements to your process.</p>
+      <p class="zh">比如，你的 Bot 在替你管理新客户预约，那么让它自我改进的一个办法，就是让它监控你的邮箱、社交媒体或 Google/Yelp 上的客户评价。它能主动捕捉客户反馈，并据此提出流程优化建议。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Maybe a customer says on Yelp that they had to wait very long before someone could attend to them. If your bot can look up this information on Yelp for itself, and also look up any records you have for the customer that day, it could see what might have gone wrong.</p>
+      <p class="zh">假设有位客户在 Yelp 上吐槽，说等了很久才有人接待。如果你的 Bot 既能自己去 Yelp 上看到这条评价，又能翻出当天系统里这位客户的全部服务记录，它就能定位到底哪里出了问题。</p>
+    </div>
+
+    <figure>
+      <img src="images/04-self-improve.jpg" alt="Letting bots self-improve">
+      <figcaption>Letting bots self-improve</figcaption>
+    </figure>
+
+    <div class="block">
+      <p class="en">In that sense, the more computerized your business is, the better for bots and automation. The availability of that data is what gives your bot the ability to come up with better improvements. And the best part is that Grok Bot can build tools for you to get this data! For example, if you're operating a car repair service, you could ask bot to build you an app that you can use on your computer and phone to log details about a customer visit.</p>
+      <p class="zh">从这个角度看，你的业务数字化程度越高，就越有利于 Bot 和自动化的发挥。数据越充分，Bot 就越能提出有价值的改进方案。更棒的是，Grok Bot 甚至能直接帮你开发工具来采集这些数据！比如你开了一家汽车修理厂，你可以让 Bot 帮你做一个在电脑和手机上都能用的小应用，用来记录每次客户到店的详情。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">If you log the time of:</p>
+      <p class="zh">如果你记录下以下几个时间点：</p>
+    </div>
+
+    <ul>
+      <li>
+        <div class="en">when they got to your shop</div>
+        <div class="zh">客户到店时间</div>
+      </li>
+      <li>
+        <div class="en">when they were able to speak to a service rep</div>
+        <div class="zh">客户见到服务顾问的时间</div>
+      </li>
+      <li>
+        <div class="en">when you took possession of their keys</div>
+        <div class="zh">门店接过车钥匙的时间</div>
+      </li>
+      <li>
+        <div class="en">when service started and finished</div>
+        <div class="zh">维修开始和结束的时间</div>
+      </li>
+    </ul>
+
+    <div class="block">
+      <p class="en">You could work out how long they spent waiting and better diagnose why. This is just a simple example, but the key lesson here is that the more data you have available to Grok Bot, the better it can help you and your business and work.</p>
+      <p class="zh">你就能算出客户到底等了多久，并更精准地诊断原因。这只是一个简单的例子，但背后的关键道理在于：你提供给 Grok Bot 的数据越多，它就越能帮到你以及你的业务和工作。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Bots can also cross reference data across multiple sources if you have something like an ID - some kind of number or unique text like an email address that gives that data an identity. This could be a customer ID or email address, an order number, a part number, a barcode, an employee ID, and so on. If you use multiple apps and services, having unique and consistent IDs across all these tools will help you bring that data together so bot can fully understand what's going on.</p>
+      <p class="zh">只要你有一套用于标识数据身份的 ID（某种编号或唯一文本，比如邮箱地址），Bot 还能跨多个数据源进行交叉比对。这可以是客户 ID、邮箱、订单号、零件编号、条形码、员工工号等等。如果你同时使用多个应用和服务，在所有工具之间保持唯一且一致的 ID，就能把分散的数据串联起来，让 Bot 全面掌握真实状况。</p>
+    </div>
+
+    <h2>
+      <span class="en">Making bots do work automatically</span>
+      <span class="zh">让 Bot 自动触发执行</span>
+    </h2>
+
+    <div class="block">
+      <p class="en">The next thing is, when should the bot do the work? Should it start when an email arrives, when someone sends a message, or on a regular schedule? In Grok Bot, you set this up with routines.</p>
+      <p class="zh">接下来要考虑的是：Bot 应该在什么时候干活？是收到邮件时、有人发消息时，还是按固定周期定时运行？在 Grok Bot 里，这通过 routines（例行任务 / 自动化触发规则）来配置。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Without a routine, bots will only do the work when you ask them to. This is fine when you're first starting out with using bot, but if you want to streamline things, you'll want to figure out how to get the bot to do it automatically, so you're no longer the bottleneck.</p>
+      <p class="zh">如果不设 routine，Bot 只会在你开口叫它时才动起来。刚上手时这没问题，但如果你真想把事情理顺，就得想办法让 Bot 自动触发干活，这样你本人就不再是整个流程的瓶颈。</p>
+    </div>
+
+    <div class="block">
+      <p class="en">Usually, the work happens with some kind of trigger like an email or Slack/Teams message. Or maybe it happens on a regular schedule, like once a week or every other day. Either way, if you ask your bot to set it up, it will!</p>
+      <p class="zh">通常，任务会由某种事件触发，比如一封新邮件或一条 Slack/Teams 消息；也可能是按固定周期运行，比如每周一次或每隔一天一次。无论哪种方式，只要你开口让 Bot 帮你设好，它就会搞定！</p>
+    </div>
+
+    <h2>
+      <span class="en">Install Dr Eggbot</span>
+      <span class="zh">安装 Dr Eggbot</span>
+    </h2>
+
+    <div class="block">
+      <p class="en">I taught everything I know about automating work to Dr Eggbot, so if you want to start automating your work more, install it and ask it to help you! Dr Eggbot is a bot designer - it will create high quality bots for you.</p>
+      <p class="zh">我把自己关于工作自动化的全部经验都教给了 Dr Eggbot——如果你想进一步自动化你的工作，快安装它并让它帮你！Dr Eggbot 是一个专门设计 Bot 的 Bot，它会为你打造出高质量的自动化 Bot。</p>
+    </div>
+
+    <a class="card-link" href="https://x.ai/bot/rJW52lmFLtCvy2tSHcIag" target="_blank" rel="noopener">
+      <img src="images/05-dr-eggbot-card.jpg" alt="dr eggbot v2 by Lauren">
+      <div class="card-body">
+        <div class="card-title">dr eggbot v2 by Lauren</div>
+        <div class="card-url">https://x.ai/bot/rJW52lmFLtCvy2tSHcIag</div>
+      </div>
+    </a>
+
+    <div class="block">
+      <p class="en">Thanks for reading!</p>
+      <p class="zh">感谢阅读！</p>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-set-mode]');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-set-mode');
+        document.body.setAttribute('data-mode', mode);
+        buttons.forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  </script>
+</body>
+</html>
