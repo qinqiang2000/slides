@@ -121,7 +121,7 @@
 <body>
   <main class="container">
     <h1>Agent 智能研发工程部 · FY2027 部门规划简要报告</h1>
-<figure><img src="images/01-cover.png" alt="Agent 智能研发工程部 · FY2027 部门规划" loading="lazy"><figcaption>Agent 智能研发工程部 · FY2027 部门规划</figcaption></figure>
+<figure><img src="images/01-cover.png?v=3" alt="Agent 智能研发工程部 · FY2027 部门规划" loading="lazy"><figcaption>Agent 智能研发工程部 · FY2027 部门规划</figcaption></figure>
 <h2>一、部门定位、使命与职责边界</h2>
 <h3>1. 使命与核心定位</h3>
 <ul><li><strong>团队使命</strong>：<strong>把发票云建成 AI 原生的超级组织。</strong><br>路径：每个人成为超级个体（1 人 + N 个 Agent）→ 每个 POD 成为超级团队 → 发票云成为超级组织；模型每进化一次，组织就强一次。</li><li><strong>核心定位</strong>：<br>1. <strong>能交付 → 一个全公司共用的 Agent 底座（企业大脑）</strong>：产品、客服、研发、运维在同一个底座上工作，不再各自零散用 AI。每个负责人配一个主 Agent（Orchestrator）负责接活、调度专业 Agent 交付完整工作，人只做判断和审批，真正成为超级个体。<br>2. <strong>会进化 → 越用越懂发票云</strong>：企业上下文统一留在平台上，掌握在公司自己手里。每次误答、漏检和人工纠偏都留证，变成新知识、新 Skill、新评测样本，同类问题下次少一次人工介入（对应 p26 数据飞轮）。<br>3. <strong>敢上生产 → 产出可信</strong>：评测门禁、隔离沙箱、权限审计、安全与生产运维（SRE）由本部门兜底，Agent 的产出才能进国内 99.95% SLA 的强合规生产环境。</li></ul>
@@ -138,7 +138,7 @@
 <p>超级个体 = 1 个负责人 + N 个 Agent（由 1 个主 Agent 调度其余专业 Agent），交付单位从「人」变成「超级个体」：用户从首问起就能跟踪进度；主 Agent 负责接收问题、调度专业 Agent、跟进工单与研发、卡住时决定流转，并把验证结果反馈给用户；负责人只在明确业务口径、处理例外或批准上线时介入。</p>
 <p>工单只是第一个考场。底座按通用能力建，不写死在工单流程里，Q2 起 AI 服务闭环、AI 收票、海外开用票 3 个核心 POD 直接复用，避免各业务线重复造轮子。</p>
 <p><strong>北极星指标</strong>：同类问题人工介入次数，H1 末较 Q1 基线下降 【50%】。</p>
-<figure><img src="images/02-super-individual.png" alt="超级个体：主 Agent 编排专业 Agent，人专注判断与审批" loading="lazy"><figcaption>超级个体：主 Agent 编排专业 Agent，人专注判断与审批</figcaption></figure>
+<figure><img src="images/02-super-individual.png?v=3" alt="超级个体：主 Agent 编排专业 Agent，人专注判断与审批" loading="lazy"><figcaption>超级个体：主 Agent 编排专业 Agent，人专注判断与审批</figcaption></figure>
 <h3>2. 三个子目标</h3>
 <p>对应第一章的三个定位，6 个模块分别落在下面三条线上：</p>
 <div class="table-wrap"><table><thead><tr><th>子目标</th><th>要证明什么</th><th>承接模块</th><th>关键结果</th></tr></thead><tbody><tr><td><strong>能交付</strong></td><td>主 Agent 能调度专业 Agent 把工单从接单走到结单</td><td>1. Agent 底座</td><td>首响 ≤5 分钟；根因准确率 ≥90%；高风险变更 100% 经人审批</td></tr><tr><td><strong>会进化</strong></td><td>出错能留证、能改、能验证，下次少一次人工</td><td>2. 知识治理、4. 数据集与评测</td><td>纠偏 100% 线上留证；知识 T+1 及时率 ≥90%；同类误答复发率下降【待确认】</td></tr><tr><td><strong>敢上生产</strong></td><td>Agent 的产出和平台本身都守得住底线</td><td>3. 质量门禁、5. 信息安全、6. 全球运维</td><td>门禁阻断生效；存量 P0 清零；国内 ≥99.95% / 国际 ≥99.9% SLA</td></tr></tbody></table></div>
@@ -152,7 +152,7 @@
 <ul><li><strong>Q1（跑通闭环）</strong>：工单首响 ≤5 分钟；根因分类准确率 ≥90%；发版后知识 T+1 更新及时率 ≥90%（≤24 小时同步）；纠偏实现「留证 → 改进 → 回放 → 发布」线上闭环，并建立人工介入次数基线。</li><li><strong>Q2（规模复用）</strong>：3 个核心 POD 接入底座；高频 SaaS 配置类工单按门禁分流，修复周期从 <strong>14 天 → 7 天 → 3 天</strong>；人工介入次数较 Q1 基线下降【待确认】。</li></ul>
 <h3>5. 实施原则</h3>
 <ol><li><strong>主 Agent 先薄后厚</strong>：H1 只接侧边栏、工单系统和云之家群两个入口，以确定性状态机 + 规则路由为主，不做多 Agent 自由协商，保证可排障、可审计。</li><li><strong>先留证，再自动改进</strong>：每次误答、漏检或人工接管，落一条结构化纠偏记录（输入、命中知识版本、Skill / 工具轨迹、原输出、人工决定）。证据全了，改进 Agent 才有用。</li><li><strong>进化分两档</strong>：高频、低风险的纠偏优先自动改知识和 Skill，过回放即发布；改业务代码出 PR 只对白名单场景开放，强制过沙箱、流水线门禁和人工审批。</li></ol>
-<figure><img src="images/03-self-evolving-loop.png" alt="自进化闭环：纠偏留证、知识与 Skill 改进、回放验证" loading="lazy"><figcaption>自进化闭环：纠偏留证、知识与 Skill 改进、回放验证</figcaption></figure>
+<figure><img src="images/03-self-evolving-loop.png?v=3" alt="自进化闭环：纠偏留证、知识与 Skill 改进、回放验证" loading="lazy"><figcaption>自进化闭环：纠偏留证、知识与 Skill 改进、回放验证</figcaption></figure>
 <h3>6. H1 模块拆解与验收（Q1 → Q2）</h3>
 <p><strong>核心目标模块（参与 LOOP 联合验收）</strong></p>
 <div class="table-wrap"><table><thead><tr><th>模块</th><th>Q1（1–3 月）</th><th>Q2（4–6 月）</th><th>验收标准</th></tr></thead><tbody><tr><td><strong>1. Agent 底座</strong><br>【能交付】<br>（p26 / p31–32）</td><td>• 在现有管理平台 / OpenViking / 工单 AI / SuperAgent 基础上，补齐主 Agent 编排（进度追踪、专业 Agent 调度、卡点流转）、结构化纠偏留证、通道 Mock 与隔离沙箱<br>• 跑通「留证 → 改进知识 / Skill / 流程 → 回放发布」闭环，白名单场景支持自动出 PR，用 7 步闭环验收<br>• 发布《Agent 研发规范 v1》</td><td>• 3 个核心 POD 直接复用底座与主 Agent（查根因、出原型、提补丁）<br>• 协同定义对外「持牌合规 MCP 网关」规范【待确认】</td><td>首响 ≤5 分钟；根因准确率 ≥90%；高风险变更 100% 经人审批；纠偏 100% 线上留证</td></tr><tr><td><strong>2. 知识治理</strong><br>【会进化】<br>（p31 / p33）</td><td>• 1 月：建好操作、接口、版本 3 类元知识，员工和 Agent 走同一入口并记录采纳<br>• 2 月：启动其余 5 类，接入客户生命周期与票据业务，承接纠偏留证触发修订<br>• 3 月：建齐 8 类，试点一次税局更新（按地区 / 生效日 / 票种验证）</td><td>• 核心 POD 的变更事件接入同一治理循环<br>• 面向人的手册 / 交付 / 售前文档由业务侧基于元知识维护</td><td>命中后采纳率 ≥80%；T+1 及时率 ≥90%；达标率 ≥80%（暂定）；命中率 H1 观察、Q2 定目标；高风险类 100% 经业务 Owner 确认</td></tr><tr><td><strong>3. 测试与质量门禁</strong><br>【敢上生产】<br>（p26 第 06 步）</td><td>• 以收票服务为首个场景：日志采集成样本、分桶原语 + AI 自动分桶、数据集版本管理、选择性回放（含字段等价映射）<br>• 提供 OpenAPI / MCP，接入合并流水线与知识 / Skill 变更门禁，阻断集全过才放行</td><td>• 推广到 3 个核心 POD<br>• 上线私有化多版本补丁自动回归门禁</td><td>已知缺陷被拦截、修复后放行、超时被拦截；每次检查可追溯到提交、数据集版本和报告</td></tr><tr><td><strong>4. 数据集与评测</strong><br>【会进化】<br>（p17 / p20 / p34）</td><td>• 发布《数据集与评测规范 v1》<br>• 搭最小 Golden 评测框架（工单分诊 + 三单 / 负数匹配），同时供知识与 Skill 复验<br>• 虚线驻点支撑匹配算法与反馈闭环</td><td>• 上线清洗 / 评测看板，纠偏记录自动入评测集<br>• 算力按需走外部云，<strong>H1 暂缓自建重型训练平台</strong>【待确认】<br>• 虚线支撑海外 OCR 样本评测与多语言匹配</td><td>评测集 100% 可复现；自动分流工单人工推翻率 &lt;1%；匹配指标达业务基线</td></tr></tbody></table></div>
